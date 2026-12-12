@@ -1,114 +1,137 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Event Ticket Booking System
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+A full-stack Event Ticket Booking System built following strict **Test-Driven Development (TDD: Red-Green-Refactor)** and clean coding practices.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+---
 
-## Description
+## Tech Stack
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+* **Backend:** NestJS v12, TypeScript (ESM), Node.js
+* **Database & ORM:** PostgreSQL, Sequelize, `sequelize-typescript`, `@nestjs/sequelize`
+* **Configuration:** `@nestjs/config` (`.env`)
+* **Security & Validation:** `argon2` (Argon2id password hashing), `@nestjs/jwt`, `passport-jwt`, `zod`
+* **Testing:** Vitest, `@nestjs/testing`, Supertest
+* **Formatting & Linting:** Prettier (`npm run format`), Oxlint (`npm run lint`)
+* **Frontend:** `frontend/` directory reserved for the React + Tailwind CSS SPA
 
-## Project setup
+---
 
-```bash
-$ npm install
+## Project Structure
+
+```text
+event-ticket-booking-system/
+├── backend/
+│   ├── src/
+│   │   ├── auth/
+│   │   │   ├── auth.service.ts        # User registration service logic
+│   │   │   └── auth.service.spec.ts   # Unit tests for AuthService.register()
+│   │   ├── app.controller.ts
+│   │   ├── app.controller.spec.ts
+│   │   ├── app.module.ts              # ConfigModule + Sequelize PostgreSQL setup
+│   │   ├── app.service.ts
+│   │   └── main.ts
+│   ├── .env                           # Local environment variables (not committed)
+│   ├── .prettierrc
+│   ├── oxlint.json
+│   ├── package.json
+│   ├── tsconfig.json
+│   ├── tsconfig.build.json
+│   ├── vitest.config.ts
+│   └── vitest.config.e2e.ts
+├── frontend/
+└── README.md
 ```
 
-## Compile and run the project
+---
 
-```bash
-# development
-$ npm run start
+## What Has Been Done So Far
 
-# watch mode
-$ npm run start:dev
+### 1. TypeScript ESM & `@/` Import Alias Setup
+* Configured `"paths": { "@/*": ["./src/*"] }` in `backend/tsconfig.json` (inherited by `backend/tsconfig.build.json`).
+* Added `tsc-alias` to `backend/package.json` (`"build": "nest build && tsc-alias -p tsconfig.build.json"`) so compiled ESM files in `dist/` resolve `@/` imports cleanly.
+* Configured `resolve.tsconfigPaths: true` and `resolve.alias` (`@` -> `backend/src`) in `backend/vitest.config.ts` while preserving ESM and Vitest globals.
 
-# production mode
-$ npm run start:prod
+### 2. PostgreSQL & Sequelize Configuration (`backend/src/app.module.ts`)
+* Configured `ConfigModule.forRoot({ isGlobal: true, envFilePath: '.env' })` to load environment variables globally.
+* Configured `SequelizeModule.forRootAsync()` with `ConfigService` using:
+  * `DB_HOST`
+  * `DB_PORT`
+  * `DB_USERNAME`
+  * `DB_PASSWORD`
+  * `DB_NAME`
+  * `DB_DIALECT` (`postgres`)
+* Enabled `autoLoadModels: true` for future Sequelize models.
+* Set `synchronize: false` so schema changes are managed explicitly via Sequelize migrations.
+* Disabled raw SQL logging (`logging: false`) and added `OnModuleInit` connection verification (`sequelize.authenticate()`) with safe error logging (no credentials exposed).
+
+### 3. User Registration Service (`backend/src/auth/auth.service.ts`)
+* Implemented `AuthService.register()` following TDD:
+  * Trims and normalizes email addresses to lowercase.
+  * Checks for existing users by email and rejects duplicates with NestJS `ConflictException`.
+  * Hashes passwords using **Argon2id** (`argon2.argon2id`).
+  * Sets `is_email_verified: false` and default role `'USER'`.
+  * Does not create user sessions or generate JWT tokens during registration.
+  * Strips `password` from the returned user object so plain-text or hashed passwords are never returned.
+
+### 4. Unit Testing (`backend/src/auth/auth.service.spec.ts`)
+* Followed the **Red-Green-Refactor** cycle using Vitest with mocked dependencies (`USER_MODEL`, `SESSION_MODEL`, `JWT_SERVICE`, and `argon2`).
+* **Implemented Registration Unit Tests (7 tests):**
+  1. Creates a new user with `is_email_verified: false` when valid registration details are provided.
+  2. Stores the password as an Argon2id hash and never stores or returns plain-text passwords.
+  3. Rejects duplicate email addresses with `ConflictException` without calling `create`.
+  4. Normalizes mixed-case email addresses to lowercase for both lookup and creation.
+  5. Assigns the default `USER` role to new users.
+  6. Does not create a user session during registration.
+  7. Does not generate authentication tokens (`sign` / `signAsync` not called, no token fields returned) during registration.
+
+---
+
+## Environment Configuration
+
+Create `backend/.env` with your local PostgreSQL settings:
+
+```env
+DB_HOST=localhost
+DB_PORT=5432
+DB_USERNAME=your_postgres_username
+DB_PASSWORD=your_postgres_password
+DB_NAME=event_booking_db
+DB_DIALECT=postgres
 ```
 
-## Run tests
+---
+
+## Setup & Useful Commands
+
+Run all commands from the `backend/` directory:
 
 ```bash
-# unit tests
-$ npm run test
+# Install dependencies
+npm install
 
-# e2e tests
-$ npm run test:e2e
+# Compile TypeScript and rewrite @/ path aliases in dist/
+npm run build
 
-# test coverage
-$ npm run test:cov
+# Run all unit tests
+npm test
+
+# Run only AuthService unit tests
+npx vitest run src/auth/auth.service.spec.ts
+
+# Format code with Prettier
+npm run format
+
+# Lint code with Oxlint
+npm run lint
+
+# Start NestJS in watch mode
+npm run start:dev
 ```
 
-## Deployment
+---
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+## Current Verification Status
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
-
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
-
-## Observability
-
-In production applications, observability is essential for understanding how your system behaves, detecting issues early, and maintaining reliable performance.
-
-[NestJS Observe](https://observe.nestjs.com) automatically instruments your NestJS application, giving you deep visibility into your system with minimal setup:
-
-- **Distributed tracing:** Follow requests across services and understand how they flow through your system.
-- **Waterfall analysis:** Visualize request execution and identify slow operations, bottlenecks, and unexpected delays.
-- **Performance analysis:** Analyze application performance in real time and quickly pinpoint areas that need optimization.
-- **Metrics:** Track key application and infrastructure metrics to understand system health and performance trends.
-- **Logging:** Centralize and correlate logs with traces and other telemetry to make debugging easier.
-- **Error tracking:** Detect errors quickly and investigate their root causes with the surrounding context.
-- **SLA monitoring:** Track service-level objectives and identify when your application is approaching or exceeding defined thresholds.
-- **Alarms and alerts:** Set up alerts for critical errors, performance degradation, SLA violations, and other anomalies so your team can react quickly.
-
-## Resources
-
-Check out a few resources that may come in handy when working with NestJS:
-
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Auto-instrument your application with [NestJS Observer](https://observer.nestjs.com). Distributed tracing, metrics, and logging made easy. Error tracking and performance monitoring for your NestJS applications.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+* **Build (`npm run build`):** Passing (`nest build && tsc-alias -p tsconfig.build.json`).
+* **Unit Tests (`npm test`):** `2` test files passed, `8` tests passed (`app.controller.spec.ts`: 1 test, `auth.service.spec.ts`: 7 tests).
+* **Database Connection:** Verified against local PostgreSQL (`event_booking_db`) via `AppModule` initialization.
