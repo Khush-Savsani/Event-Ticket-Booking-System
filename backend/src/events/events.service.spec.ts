@@ -3,6 +3,7 @@ import { getModelToken } from '@nestjs/sequelize';
 import { Test, TestingModule } from '@nestjs/testing';
 import { Op, UniqueConstraintError } from 'sequelize';
 import { Sequelize } from 'sequelize-typescript';
+import { BookingsService } from '@/bookings/bookings.service.js';
 import { ZodValidationPipe } from '@/common/pipes/zod-validation.pipe.js';
 import { Event, EventCategory } from '@/database/models/event.model.js';
 import { addSeatsSchema } from '@/events/dto/add-seats.dto.js';
@@ -31,6 +32,10 @@ describe('EventsService & Validation', () => {
       async (callback: (transaction: typeof mockTransaction) => Promise<unknown>) =>
         callback(mockTransaction),
     ),
+  };
+
+  const mockBookingsService = {
+    cancelConfirmedBookingsForDeletedEvent: vi.fn(),
   };
 
   const futureStart = '2026-12-25T18:00:00.000Z';
@@ -73,6 +78,7 @@ describe('EventsService & Validation', () => {
   beforeEach(async () => {
     vi.clearAllMocks();
     mockSequelize.query.mockResolvedValue([[], 0]);
+    mockBookingsService.cancelConfirmedBookingsForDeletedEvent.mockResolvedValue(undefined);
     mockEventModel.findOne.mockResolvedValue(null);
     mockEventModel.create.mockImplementation(async (data: Record<string, unknown>) =>
       buildMockEvent(data),
@@ -84,6 +90,7 @@ describe('EventsService & Validation', () => {
         EventsService,
         { provide: getModelToken(Event), useValue: mockEventModel },
         { provide: Sequelize, useValue: mockSequelize },
+        { provide: BookingsService, useValue: mockBookingsService },
       ],
     }).compile();
 
@@ -329,12 +336,16 @@ describe('EventsService & Validation', () => {
   });
 
   describe('remove (soft delete)', () => {
-    it('should soft delete an existing event', async () => {
+    it('should soft delete an existing event and cancel its confirmed bookings atomically', async () => {
       const existing = buildMockEvent();
       mockEventModel.findOne.mockResolvedValue(existing);
 
       const result = await eventsService.remove('event-uuid-1');
 
+      expect(mockBookingsService.cancelConfirmedBookingsForDeletedEvent).toHaveBeenCalledWith(
+        existing,
+        mockTransaction,
+      );
       expect(existing.destroy).toHaveBeenCalledWith({ transaction: mockTransaction });
       expect(result.message).toBe('Event deleted successfully.');
     });
