@@ -6,6 +6,7 @@ import { Sequelize } from 'sequelize-typescript';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { AuthModule } from '@/auth/auth.module.js';
+import { BookingsModule } from '@/bookings/bookings.module.js';
 import { EventsModule } from '@/events/events.module.js';
 import { UsersModule } from '@/users/users.module.js';
 import { Otp } from '@/database/models/otp.model.js';
@@ -56,6 +57,7 @@ import { User } from '@/database/models/user.model.js';
     AuthModule,
     UsersModule,
     EventsModule,
+    BookingsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

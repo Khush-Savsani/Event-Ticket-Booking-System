@@ -7,6 +7,7 @@ import {
 import { InjectModel } from '@nestjs/sequelize';
 import { Op, UniqueConstraintError, type WhereOptions } from 'sequelize';
 import { Sequelize } from 'sequelize-typescript';
+import { BookingsService } from '@/bookings/bookings.service.js';
 import { Event, EventCategory } from '@/database/models/event.model.js';
 import { EVENTS_MESSAGES } from '@/events/constants/events.messages.js';
 import { AddSeatsDto } from '@/events/dto/add-seats.dto.js';
@@ -54,6 +55,7 @@ export class EventsService {
     @InjectModel(Event)
     private readonly eventModel: typeof Event,
     private readonly sequelize: Sequelize,
+    private readonly bookingsService: BookingsService,
   ) {}
 
   async create(dto: CreateEventDto): Promise<EventActionResponse> {
@@ -252,6 +254,7 @@ export class EventsService {
         throw new NotFoundException(EVENTS_MESSAGES.EVENT_NOT_FOUND);
       }
 
+      await this.bookingsService.cancelConfirmedBookingsForDeletedEvent(event, transaction);
       await event.destroy({ transaction });
     });
 
