@@ -6,6 +6,7 @@ import { Sequelize } from 'sequelize-typescript';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { AuthModule } from '@/auth/auth.module.js';
+import { EventsModule } from '@/events/events.module.js';
 import { UsersModule } from '@/users/users.module.js';
 import { Otp } from '@/database/models/otp.model.js';
 import { UserSession } from '@/database/models/user-session.model.js';
@@ -54,6 +55,7 @@ import { User } from '@/database/models/user.model.js';
     SequelizeModule.forFeature([User, Otp, UserSession]),
     AuthModule,
     UsersModule,
+    EventsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
