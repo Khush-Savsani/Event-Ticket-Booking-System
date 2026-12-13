@@ -1,1 +1,1 @@
-export {};
+export { AdminEventsPlaceholder } from './PlaceholderPages';

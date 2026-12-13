@@ -14,7 +14,7 @@ interface AuthContextValue {
   isLoading: boolean;
   isAuthenticated: boolean;
   isAdmin: boolean;
-  login: (payload: LoginPayload) => Promise<void>;
+  login: (payload: LoginPayload) => Promise<UserProfile>;
   logout: () => Promise<void>;
   refreshUser: () => Promise<void>;
   clearAuth: () => void;
@@ -71,7 +71,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const login = useCallback(async (payload: LoginPayload) => {
+  const login = useCallback(async (payload: LoginPayload): Promise<UserProfile> => {
     await authService.login(payload);
     const profile = await usersService.getMe();
     if (!profile.isEmailVerified) {
@@ -79,6 +79,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       throw new Error('Please verify your email before accessing the application.');
     }
     setUser(profile);
+    return profile;
   }, []);
 
   const logout = useCallback(async () => {
