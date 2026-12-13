@@ -10,11 +10,7 @@ import {
   ResetPasswordPage,
   VerifyOtpPage,
 } from './pages/public';
-import {
-  EventsDashboardPlaceholder,
-  MyBookingsPlaceholder,
-  ProfilePlaceholder,
-} from './pages/user';
+import { EventsDashboardPage, MyBookingsPage, ProfilePage } from './pages/user';
 
 export function App() {
   return (
@@ -36,9 +32,9 @@ export function App() {
             {/* Protected User & Admin Routes */}
             <Route element={<ProtectedRoute />}>
               <Route element={<AppLayout />}>
-                <Route path="/" element={<EventsDashboardPlaceholder />} />
-                <Route path="/my-bookings" element={<MyBookingsPlaceholder />} />
-                <Route path="/profile" element={<ProfilePlaceholder />} />
+                <Route path="/" element={<EventsDashboardPage />} />
+                <Route path="/my-bookings" element={<MyBookingsPage />} />
+                <Route path="/profile" element={<ProfilePage />} />
               </Route>
             </Route>
 

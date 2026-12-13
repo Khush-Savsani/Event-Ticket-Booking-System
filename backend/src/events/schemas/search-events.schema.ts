@@ -10,6 +10,7 @@ const queryDateSchema = z.union([
 
 export const searchEventsQuerySchema = z
   .strictObject({
+    search: z.string().trim().min(1).max(200).optional(),
     event_code: z.string().trim().toUpperCase().min(1).max(30).optional(),
     name: z.string().trim().min(1).max(150).optional(),
     venue: z.string().trim().min(1).max(200).optional(),
