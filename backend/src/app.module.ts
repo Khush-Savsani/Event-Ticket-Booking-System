@@ -1,6 +1,8 @@
 import { Logger, Module, OnModuleInit } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { APP_GUARD } from '@nestjs/core';
 import { SequelizeModule } from '@nestjs/sequelize';
+import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { Dialect } from 'sequelize';
 import { Sequelize } from 'sequelize-typescript';
 import { AppController } from './app.controller.js';
@@ -18,6 +20,19 @@ import { User } from '@/database/models/user.model.js';
     ConfigModule.forRoot({
       isGlobal: true,
       envFilePath: '.env',
+    }),
+    ThrottlerModule.forRootAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: (configService: ConfigService) => ({
+        throttlers: [
+          {
+            ttl: 60_000,
+            limit: 60,
+          },
+        ],
+        skipIf: () => configService.get<string>('NODE_ENV') === 'test',
+      }),
     }),
     SequelizeModule.forRootAsync({
       imports: [ConfigModule],
@@ -60,7 +75,13 @@ import { User } from '@/database/models/user.model.js';
     BookingsModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [
+    AppService,
+    {
+      provide: APP_GUARD,
+      useClass: ThrottlerGuard,
+    },
+  ],
 })
 export class AppModule implements OnModuleInit {
   private readonly logger = new Logger(AppModule.name);
