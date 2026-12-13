@@ -157,6 +157,7 @@ export interface AddSeatsPayload {
 }
 
 export interface SearchEventsParams {
+  search?: string;
   event_code?: string;
   name?: string;
   venue?: string;

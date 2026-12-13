@@ -154,6 +154,17 @@ export class EventsService {
 
     const andConditions: WhereOptions[] = [...dateConditions];
 
+    if (query.search) {
+      const pattern = `%${query.search}%`;
+      andConditions.push({
+        [Op.or]: [
+          { name: { [Op.iLike]: pattern } },
+          { venue: { [Op.iLike]: pattern } },
+          { event_code: { [Op.iLike]: pattern } },
+        ],
+      });
+    }
+
     if (query.event_code) {
       andConditions.push({
         event_code: { [Op.iLike]: `%${query.event_code}%` },
