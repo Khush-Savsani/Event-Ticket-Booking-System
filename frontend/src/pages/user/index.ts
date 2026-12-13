@@ -1,1 +1,5 @@
-export {};
+export {
+  EventsDashboardPlaceholder,
+  MyBookingsPlaceholder,
+  ProfilePlaceholder,
+} from './PlaceholderPages';
