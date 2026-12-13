@@ -1,0 +1,4733 @@
+# Antigravity Prompts
+
+Paste your Antigravity prompts below:
+
+what library is better for dto and validation?
+
+whihc one is better to use in this [Event%20Ticket%20Booking%20System%20Incubyte%20Assessment.pdf](file;file:///c%3A/Users/Khayati%20Savsani/Desktop/Kata_Event_Booking_System/Event%20Ticket%20Booking%20System%20Incubyte%20Assessment.pdf) project and why according to you use easiest language to explain.
+
+in forntend I also provide validation because my purpose for security is that do validations on both frontend and backend side so accordin to this tell me.
+
+for jwt tokens what I have to use and which way is best to store them and why?
+
+and which is better from bcrypt and argon2 for password hashing and why?
+
+I want to do in future npm run format and npm run lint for that where could I found the proper structure for it with all intsructions and code given for format and linitng?
+
+We are following strict Test-Driven Development (Red-Green-Refactor) in a NestJS + TypeScript project using Vitest.
+
+Create ONLY the first unit test for user registration.
+
+Test requirement:
+- When valid registration details are provided, a new user should be created with `is_email_verified = false`.
+
+Instructions:
+- Create only the test file.
+- Do NOT create or modify implementation files.
+- Do NOT write additional tests.
+- Do NOT modify package.json or configuration.
+- Follow the existing Vitest conventions.
+- Do not assume implementation details. If the required service or method does not exist, write the test around the intended behaviour and explain the missing implementation.
+
+After creating the test, show me the complete test file and explain what it checks.
+
+Configure `@/` as an import alias pointing to `backend/src` in this NestJS TypeScript ESM project.
+
+First inspect the existing:
+- tsconfig.json
+- tsconfig.build.json
+- package.json
+- vitest.config.ts
+
+Then make only the necessary configuration changes so that `@/` imports work consistently in Vitest and the compiled application.
+
+Requirements:
+- Preserve the existing ESM configuration.
+- Do not change unrelated settings.
+- Do not create implementation files.
+- Update the existing test import to use `@/auth/auth.service.js`.
+- Explain every configuration change.
+- Verify alias resolution with the existing test setup.
+
+The TypeScript build passes, but Vitest still fails with:
+
+Cannot find package '@/auth/auth.service.js'
+
+Inspect the existing vitest.config.ts and package.json.
+
+Find out why Vitest is not resolving the `@/` alias despite the TypeScript paths configuration.
+
+Fix only the Vitest alias resolution. Preserve ESM and existing test settings.
+
+Do not create AuthService or modify any implementation files.
+
+Run the auth test again and report the result.
+
+
+Create the minimum `AuthService` skeleton at `backend/src/auth/auth.service.ts`.
+
+Requirements:
+- Export an `AuthService` class.
+- Add a `register()` method that temporarily throws `new Error('Not implemented')`.
+- Do not implement any registration logic.
+- Do not modify the existing test.
+- Preserve the existing `@/` import style.
+
+Then run:
+`npx vitest run src/auth/auth.service.spec.ts`
+Report the test result.
+
+
+Continue the TDD Red phase for user registration.
+
+Inspect the existing `auth.service.spec.ts` and current project structure.
+
+Add meaningful unit tests for these registration requirements:
+
+1. A valid registration creates an unverified user.
+2. The password is stored as an Argon2id hash, never as plain text.
+3. Duplicate email addresses are rejected.
+4. Email addresses are normalized to lowercase.
+5. New users receive the default `USER` role.
+6. Registration does not create a user session.
+7. Registration does not generate authentication tokens.
+
+Requirements:
+- Write tests only.
+- Mock external dependencies such as the database model and password hashing.
+- Do not implement registration logic.
+- Do not create the controller or module yet.
+- Keep the existing `@/` import style.
+- Run the auth service test and report the results.
+
+Do not modify unrelated files.
+
+
+would you just tell me in short what just we had done inside the test related till now of auth service and also tell me why we done this?
+
+Implement user registration in `backend/src/auth/auth.service.ts` to make all 7 existing tests in `auth.service.spec.ts` pass.
+
+Before implementing:
+1. Inspect the existing tests carefully.
+2. Inspect the current Sequelize models, database setup, and dependency injection patterns.
+3. Check the existing AuthService skeleton.
+
+Implement these requirements:
+- Normalize email to lowercase.
+- Reject duplicate emails using NestJS `ConflictException`.
+- Hash passwords using Argon2id.
+- Create users with `is_email_verified: false`.
+- Assign the default `USER` role.
+- Do not create sessions during registration.
+- Do not generate JWT tokens.
+- Never store or return plain-text passwords.
+
+Important:
+- Use the existing project architecture and Sequelize patterns.
+- Do not modify the tests just to make them pass.
+- Do not create the controller or module yet.
+- Keep `@/` imports.
+- Avoid unrelated changes.
+
+After implementation:
+1. Run `npx vitest run src/auth/auth.service.spec.ts`.
+2. Run `npm run build`.
+3. Report the results and list every modified file.
+4. Do not perform any Git operations.
+
+
+Review the current user registration implementation in `backend/src/auth/auth.service.ts`.
+
+Check:
+1. Does it correctly follow NestJS and Sequelize patterns?
+2. Is Argon2id password hashing implemented correctly?
+3. Is duplicate email handling correct?
+4. Is plain-text password excluded from database storage and API response?
+5. Are email normalization and default USER role correct?
+6. Are there any unnecessary or unsafe code changes?
+
+Do not modify any files yet.
+
+Report your findings and show the complete current auth.service.ts file.
+
+
+We need to configure the local PostgreSQL database connection in our existing NestJS backend using Sequelize.
+
+**Current project setup:**
+- Backend: NestJS + TypeScript
+- Database: Local PostgreSQL
+- Database name: `event_booking_db`
+- ORM: Sequelize + sequelize-typescript
+- Existing packages already installed:
+  - `@nestjs/config`
+  - `@nestjs/sequelize`
+  - `sequelize`
+  - `sequelize-typescript`
+  - `pg`
+  - `pg-hstore`
+- Environment file already exists at `backend/.env`.
+- Existing `src/app.module.ts` is the main application module.
+- Existing registration service and its 7 unit tests are under `src/auth/`.
+
+**Your task:**
+
+1. Inspect the existing `app.module.ts`, `main.ts`, `package.json`, `tsconfig.json`, and `.env` structure. Do not expose or print secret values.
+2. Configure `ConfigModule` using `isGlobal: true` and load the existing `.env` file.
+3. Configure Sequelize using `SequelizeModule.forRootAsync()` with `ConfigService`.
+4. Read PostgreSQL connection settings from environment variables:
+   - `DB_HOST`
+   - `DB_PORT`
+   - `DB_USERNAME`
+   - `DB_PASSWORD`
+   - `DB_NAME`
+   - `DB_DIALECT`
+5. Configure PostgreSQL as the database dialect.
+6. Enable model auto-loading using `autoLoadModels: true`.
+7. Keep `synchronize: false`. We will use Sequelize migrations instead of automatic schema synchronization.
+8. Add appropriate connection error handling/logging without exposing credentials.
+9. Keep the existing project architecture and TypeScript path alias `@/`.
+10. Do not create database models, migrations, authentication modules, controllers, or additional features yet.
+11. Do not modify the existing registration service or its tests.
+12. Do not install duplicate dependencies or change package versions unnecessarily.
+
+**Verification:**
+- Ensure TypeScript compilation succeeds.
+- Ensure the database connection can be established with the existing `.env` configuration.
+- Run the existing test suite and make sure all tests still pass.
+- If any configuration or test issue occurs, explain the exact cause instead of making unrelated changes.
+
+**Important constraints:**
+- Do not perform any Git operations or create commits.
+- Do not overwrite the `.env` file or expose its contents.
+- Make only the changes required for PostgreSQL and Sequelize configuration.
+- After completion, show me the exact files changed and briefly explain each change.
+
+
+here what we have done make the proper README.md and write in that the test part we done and other things properly like pointwise. don't change anything else.
+
+
+We need to implement the Sequelize database models for the authentication system in our existing NestJS + TypeScript + PostgreSQL project.
+
+IMPORTANT SCOPE:
+
+- Create only database models and their necessary model registration.
+- Do NOT create or run migrations yet just give the commands of it to run at last after making models.
+- Do NOT implement authentication business logic, services, controllers, DTOs, guards, or tests.
+- Do NOT make any Git commits or Git operations.
+- Inspect the existing project structure and follow its current conventions.
+- Avoid unrelated changes and do not overwrite existing working code unnecessarily.
+
+### 1. User Model
+
+Create `User` model with the following structure:
+
+| Column            | PostgreSQL type          | Constraints                 |
+| ----------------- | ------------------------ | --------------------------- |
+| id                | UUID                     | Primary key, UUIDV4 default |
+| name              | VARCHAR(100)             | NOT NULL                    |
+| email             | VARCHAR(255)             | NOT NULL, UNIQUE            |
+| password_hash     | VARCHAR(255)             | NOT NULL                    |
+| role              | ENUM('USER', 'ADMIN')    | NOT NULL, default USER      |
+| is_email_verified | BOOLEAN                  | NOT NULL, default false     |
+| created_at        | TIMESTAMP WITH TIME ZONE | NOT NULL                    |
+| updated_at        | TIMESTAMP WITH TIME ZONE | NOT NULL                    |
+| deleted_at        | TIMESTAMP WITH TIME ZONE | NULL                        |
+
+Requirements:
+
+- Use table name `users`.
+- Normalize email to lowercase and trim whitespace before storage.
+- Apply a unique index on email.
+- Enable Sequelize paranoid soft deletion using `deleted_at`.
+- Do not physically delete users during normal deletion.
+- Soft-deleted users must not appear in normal Sequelize queries.
+- Keep `deleted_at` nullable.
+- Use appropriate Sequelize decorators and TypeScript types.
+- Never store plain-text passwords.
+
+### 2. OTP Model
+
+Create `Otp` model:
+
+| Column      | PostgreSQL type          | Constraints                       |
+| ----------- | ------------------------ | --------------------------------- |
+| id          | UUID                     | Primary key, UUIDV4 default       |
+| user_id     | UUID                     | NOT NULL, foreign key to users.id |
+| code_hash   | VARCHAR(255)             | NOT NULL                          |
+| purpose     | ENUM('REGISTER')         | NOT NULL                          |
+| expires_at  | TIMESTAMP WITH TIME ZONE | NOT NULL                          |
+| consumed_at | TIMESTAMP WITH TIME ZONE | NULL                              |
+| created_at  | TIMESTAMP WITH TIME ZONE | NOT NULL                          |
+
+Requirements:
+
+- Use table name `otps`.
+- OTP must be stored as a hash, never as a plain-text code.
+- An OTP can be consumed only once.
+- Expired or consumed OTPs must not be considered valid.
+- A new OTP should invalidate the previous active OTP for the same user and purpose. This will be implemented in the service layer later, not in this model.
+- Add an index on `user_id`.
+- Add a composite index on `user_id` and `purpose` for lookup efficiency.
+- Do not add an attempts column.
+- Do not add an unnecessary updated_at column.
+
+### 3. UserSession Model
+
+Create `UserSession` model:
+
+| Column             | PostgreSQL type          | Constraints                       |
+| ------------------ | ------------------------ | --------------------------------- |
+| id                 | UUID                     | Primary key, UUIDV4 default       |
+| user_id            | UUID                     | NOT NULL, foreign key to users.id |
+| refresh_token_hash | VARCHAR(255)             | NOT NULL                          |
+| expires_at         | TIMESTAMP WITH TIME ZONE | NOT NULL                          |
+| revoked_at         | TIMESTAMP WITH TIME ZONE | NULL                              |
+| created_at         | TIMESTAMP WITH TIME ZONE | NOT NULL                          |
+| updated_at         | TIMESTAMP WITH TIME ZONE | NOT NULL                          |
+
+Requirements:
+
+- Use table name `user_sessions`.
+- Store only the hashed refresh token.
+- `revoked_at = NULL` means the session is active.
+- A non-null `revoked_at` means the session is revoked.
+- Add a normal index on `user_id`.
+- Add a partial unique index on `user_id` WHERE `revoked_at IS NULL`, ensuring only one active session per user.
+- This partial unique index must be represented in the model configuration if supported, but its final database enforcement will be implemented through a migration later.
+- Do not add a `last_seen_at` column.
+- Do not physically delete revoked sessions during normal logout.
+
+### 4. Relationships
+
+Define Sequelize associations:
+
+- User hasMany Otp.
+- Otp belongsTo User.
+- User hasMany UserSession.
+- UserSession belongsTo User.
+
+Use `user_id` as the foreign key.
+
+Use appropriate foreign-key references and association aliases.
+
+### 5. Sequelize Configuration
+
+- Follow the existing project's Sequelize and TypeScript conventions.
+- Use `underscored: true` where appropriate.
+- Configure timestamp mappings explicitly:
+  - createdAt -> created_at
+  - updatedAt -> updated_at
+  - deletedAt -> deleted_at for User only.
+- Enable paranoid mode only for User.
+- Use appropriate UUID and ENUM types.
+- Avoid duplicate indexes.
+- Do not enable `synchronize: true`.
+- Register the models correctly with NestJS Sequelize so they can later be injected using `@InjectModel(User)`, `@InjectModel(Otp)`, and `@InjectModel(UserSession)`.
+- Ensure the existing database connection configuration remains unchanged.
+
+### 6. Admin Account Preparation
+
+Do not create the admin seed yet.
+
+Ensure the User model supports:
+
+- role = ADMIN
+- is_email_verified = true
+- Normal Argon2id password hashing before an admin password is saved.
+
+The admin account will be created later through a dedicated seed process. Admin credentials must come from environment variables, not hardcoded source code.
+
+### 7. Code Quality and Verification
+
+- Use correct TypeScript types.
+- Follow existing naming conventions.
+- Keep models separated into an appropriate folder, such as `database/models/`, if that matches the current structure.
+- Avoid unnecessary abstractions.
+- Do not change existing authentication service implementation in this task.
+- Do not create migrations or modify the migration setup.
+- Run `npm run build` and the existing test suite to ensure no regressions.
+- Report the exact files created or modified and the verification results.
+  Avoid use of any.
+
+Stop after completing the models and model registration. Wait for further instructions.
+
+
+Found 0 errors. Watching for file changes.
+
+C:\Users\Khayati Savsani\Desktop\Kata_Event_Booking_System\event-ticket-booking-system\backend\src\database\models\user-session.model.ts:93
+  declare user?: User;
+                 ^
+
+ReferenceError: Cannot access 'User' before initialization
+    at <anonymous> (C:\Users\Khayati Savsani\Desktop\Kata_Event_Booking_System\event-ticket-booking-system\backend\src\database\models\user-session.model.ts:93:18)       
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)  
+
+Node.js v24.21.0
+
+ Error  The application exited with code 1. Waiting for file changes before restarting...
+
+why this happened?
+
+
+
+# Task: Set Up Authentication and Email Modules
+
+I am building an Event Ticket Booking System using NestJS, TypeScript, PostgreSQL, Sequelize, and Zod.
+
+Before making changes, inspect my existing backend folder structure, modules, database models, configuration, environment variables and dependencies.
+
+## Project context
+
+My existing database models and migrations are already created. They include:
+
+- User
+- Otp
+- UserSession
+
+Use the existing models. Do not create duplicate models or migrations.
+
+My authentication system will support:
+
+1. User registration using name, email and password.
+2. Email verification using a six-digit OTP.
+3. OTP expiry of exactly 59 seconds.
+4. OTP resend.
+5. Handling pending registrations when users leave without verifying their email.
+6. Login using email and password.
+7. JWT access tokens.
+8. Opaque refresh tokens with database-stored hashes.
+9. Single active session per user.
+10. Refresh-token rotation.
+11. Logout and session revocation.
+12. USER and ADMIN roles.
+13. User profile and account management.
+
+### Registration input fields
+
+The registration request must accept:
+
+- `name`: User's full name.
+- `email`: User's email address.
+- `password`: User's password.
+
+The name must be saved in the User database record along with the normalized email and hashed password.
+
+Do not confuse the user's name with their email or use email as a replacement for name.
+
+## OTP and pending registration requirements
+
+Implement the following behaviour when we reach the registration and OTP implementation steps.
+
+### 1. Registration and OTP generation
+
+When a user submits their name, email and password:
+
+- Normalize the email using trim and lowercase.
+- Check whether the email already belongs to an account.
+- Hash the password using Argon2id.
+- Create a new user account with `is_email_verified = false`.
+- Generate a cryptographically secure six-digit OTP.
+- Hash the OTP before storing it in the Otp table.
+- Set its validity to exactly 59 seconds.
+- Send the OTP to the user's registered email through Nodemailer.
+- Return the necessary response information for the frontend to display the OTP verification page and countdown.
+
+The user must not be allowed to log in before email verification.
+
+### 2. OTP expiry
+
+- OTP validity must be exactly 59 seconds.
+- The backend must be the source of truth for OTP expiry.
+- Store the issue and expiry timestamps in the database.
+- Calculate the expiry timestamp once, with exactly 59 seconds between issue and expiry.
+- Return `serverNow` and `expiresAt` so the frontend can calculate the remaining countdown.
+- Reject an OTP if it has expired, even if the frontend countdown has not finished.
+- Never accept an expired OTP.
+
+### 3. If the user does not enter the OTP
+
+If the user closes the website, refreshes the page, navigates away, or simply does not enter the OTP:
+
+- Do NOT delete the user account immediately.
+- Keep the account in an unverified/pending state.
+- The OTP must still expire after 59 seconds.
+- Once expired, the user cannot use that OTP.
+- The pending user record should remain in the database for a configurable retention period, with 24 hours as the proposed default.
+- The user must be able to return later and continue the verification process.
+
+### 4. Returning users with pending registrations
+
+When someone tries to register again using an email that already belongs to an unverified account:
+
+- Do not create a duplicate user account.
+- Recognize the existing pending registration.
+- Allow the user to request a new OTP.
+- Invalidate any previous active OTP.
+- Generate and send a fresh OTP.
+- The existing account's name and password must not be silently overwritten by a resend request.
+
+If the email already belongs to a verified account, return an appropriate conflict response.
+
+### 5. OTP resend
+
+Provide a separate resend OTP API.
+
+When the user requests a resend:
+
+- Verify that a pending, unverified account exists.
+- Invalidate the previous active OTP, even if it has not expired.
+- Generate a new six-digit OTP.
+- Hash and store the new OTP.
+- Set a fresh 59-second expiry.
+- Send the new OTP to the registered email.
+- Return the new expiry information for the frontend countdown.
+- Apply rate limiting to prevent OTP abuse.
+
+The previous OTP must never become valid again.
+
+### 6. OTP verification
+
+When the user submits the OTP:
+
+- Find the pending user account using the email.
+- Find the current active OTP associated with that user.
+- Compare the submitted OTP with its stored hash.
+- Check its expiry.
+- Reject incorrect, expired, already-used or invalidated OTPs.
+- Mark a successfully verified OTP as consumed.
+- Mark the user's `is_email_verified` field as true.
+- Do not allow the same OTP to be used again.
+
+Use a database transaction for the verification operation so that OTP consumption and account verification remain consistent.
+
+### 7. Email delivery failures
+
+If email delivery fails:
+
+- Do not create duplicate user accounts.
+- Keep the pending registration available.
+- Do not expose the OTP or its hash in API responses.
+- Allow the user to request another OTP.
+- Handle the failure with an appropriate API error response.
+
+### 8. Pending registration cleanup
+
+Pending registrations should not remain in the database forever.
+
+- Use a configurable retention period, proposed default 24 hours.
+- After the retention period, clean up expired unverified registrations and their associated OTP records safely.
+- Do not delete verified accounts through this cleanup process.
+- Ensure cleanup does not affect active or verified user accounts.
+
+## Token design
+
+### Access token
+
+Use a JWT with the following claims:
+
+- `sub`: User ID.
+- `role`: USER or ADMIN.
+- `sid`: User session ID.
+- `iat`: Issued-at timestamp.
+- `exp`: Expiration timestamp.
+
+Proposed access-token lifetime: 15 minutes.
+
+Use a Secure, HttpOnly cookie for browser-based access-token delivery.
+
+### Refresh token
+
+- Generate a cryptographically secure random opaque token.
+- Do not generate a JWT for the refresh token.
+- Store only its hash in the UserSession database record.
+- Proposed lifetime: 7 days.
+- Use a Secure, HttpOnly cookie for browser-based refresh-token delivery.
+
+These lifetimes should be configurable through environment variables.
+
+## Target module architecture
+
+Create or connect the following modules:
+
+### AuthModule
+
+Responsibilities:
+
+- Authentication-related controllers and services.
+- Access to User, Otp and UserSession Sequelize models.
+- JWT module configuration using ConfigService.
+- PassportModule registration for future JWT authentication.
+
+Use `SequelizeModule.forFeature()` with the existing User, Otp and UserSession models, following the existing project conventions.
+
+Register JwtModule using `registerAsync()` and ConfigService. Do not hardcode JWT secrets.
+
+### EmailModule
+
+Responsibilities:
+
+- Provide a reusable EmailService.
+- Configure Nodemailer using environment variables.
+- Prepare the module for sending OTP verification emails.
+- Keep email delivery independent of authentication business logic.
+
+Use these environment variables:
+
+- SMTP_HOST
+- SMTP_PORT
+- SMTP_USER
+- SMTP_PASSWORD
+- SMTP_FROM
+
+Do not hardcode credentials or create fake SMTP configuration.
+
+### Dependency architecture
+
+- AuthModule can import EmailModule.
+- EmailModule must remain independent of AuthModule.
+- Avoid circular dependencies and unnecessary `forwardRef()`.
+- Do not import UsersModule into AuthModule just to access the User database model.
+- Keep database model registration consistent with the existing project.
+
+## Complete implementation roadmap
+
+Keep this roadmap in mind for future development, but do not implement all of it in this task:
+
+1. AuthModule and EmailModule setup.
+2. DTOs and Zod validation schemas, including name, email and password for registration.
+3. User registration.
+4. OTP generation, hashing and email delivery.
+5. OTP verification, expiry, resend and pending registration handling.
+6. Login and session creation.
+7. JWT strategy and authentication guard.
+8. Refresh-token rotation.
+9. Logout and session revocation.
+10. RolesGuard and role decorators.
+11. UsersModule and profile APIs.
+12. Admin seed process.
+13. Postman API verification.
+
+## Important implementation restrictions
+
+For this task, implement ONLY Step 01.
+
+- Do not implement registration, login, OTP or refresh-token business logic yet.
+- Do not rewrite my existing AuthService.
+- Do not modify existing database models or migrations.
+- Do not create any test files (`.spec.ts`, `.e2e-spec.ts`).
+- Do not modify unrelated modules or application functionality.
+- Do not create additional dependencies if they are already installed.
+- Check whether `nodemailer` and `@types/nodemailer` are installed before recommending installation.
+- Do not create or overwrite my `.env` file.
+- If new environment variables are needed, document their names in `.env.example` if it exists, without inserting real credentials.
+- Follow existing TypeScript, ESM and import-alias conventions.
+- Do not perform any Git commands, commits, pushes or branch operations.
+
+## Final verification
+
+After implementation:
+
+1. Run the backend TypeScript build.
+2. Resolve any errors introduced by your changes.
+3. Show me the files created or modified.
+4. Explain the responsibility of each created file in simple words.
+5. Show me how AuthModule and EmailModule are connected.
+6. Mention any missing environment variables or dependencies.
+
+Do not proceed to Step 02 until I review and approve this setup.
+
+
+
+# Task: Implement DTOs and Zod Validation Schemas
+
+Step 01 (AuthModule and EmailModule setup) is completed successfully.
+
+Now implement Step 02: DTOs and Zod validation schemas for authentication, password recovery and user profile workflows.
+
+Before making changes, inspect my existing project structure, installed dependencies, TypeScript configuration, Zod version, existing AuthService, database models and current module setup.
+
+Do not assume files or properties exist without checking them.
+
+## 1. Main objective
+
+Create properly organized DTOs and Zod schemas for the following operations:
+
+1. User registration.
+2. OTP verification.
+3. OTP resend.
+4. User login.
+5. Refresh token.
+6. Logout.
+7. User profile update.
+8. Password change.
+9. Forgot password.
+10. Reset password.
+
+These schemas must define the expected request inputs and validate them before they reach the business logic.
+
+## 2. Registration DTO and validation
+
+Registration must accept exactly these fields:
+
+- `name`: User's full name.
+- `email`: User's email address.
+- `password`: User's password.
+
+Validation requirements:
+
+- Name is required and must not be empty.
+- Trim unnecessary whitespace from the name.
+- Email is required and must have a valid email format.
+- Normalize email by trimming and converting it to lowercase.
+- Password is required.
+- Enforce a minimum password length of 8 characters.
+- Do not silently modify the user's password by trimming or changing its characters.
+- Reject unexpected fields.
+- Allow normal spaces in names, since full names can contain spaces.
+
+Do not include `role`, `is_email_verified`, `password_hash`, OTP or session information in the registration request. These values are controlled by the backend.
+
+## 3. OTP verification DTO and validation
+
+Expected fields:
+
+- `email`
+- `otp`
+
+Validation requirements:
+
+- Email must have a valid format and be normalized.
+- OTP must contain exactly six numeric digits.
+- Reject letters, spaces and other invalid OTP formats.
+
+The schema must validate the OTP's input format only. Actual OTP comparison, expiry, one-time use and account verification belong to the service layer.
+
+## 4. Resend OTP DTO and validation
+
+Expected field:
+
+- `email`
+
+Validation requirements:
+
+- Required email.
+- Valid email format.
+- Normalize email.
+
+Do not accept an OTP value in the resend request.
+
+## 5. Login DTO and validation
+
+Expected fields:
+
+- `email`
+- `password`
+
+Validation requirements:
+
+- Email must have a valid format and be normalized.
+- Password must be present and non-empty.
+- Do not trim or modify the password (Don't allow space character and if length is not of 8 characters then don't mention in error that password is must be of 8 characters).
+
+Do not check password correctness or account verification inside the Zod schema. Those checks belong to AuthService.
+
+## 6. Refresh token DTO and validation
+
+Inspect the existing authentication design before deciding the request structure.
+
+Our refresh token is an opaque random token, NOT a JWT.
+
+For browser-based authentication, the refresh token will be sent using a Secure, HttpOnly cookie.
+
+Therefore:
+
+- Do not expose the refresh token as a normal frontend JSON field when using cookie-based authentication.
+- If a body-based refresh flow is needed for non-browser clients, keep it separate and validate the token as a non-empty string.
+- Do not attempt to validate token expiry or hash comparison in Zod.
+- Do not create an unnecessary DTO if the cookie-based approach does not require one.
+
+## 7. Logout DTO and validation
+
+Follow the existing session and cookie design.
+
+For browser-based authentication, logout should use the refresh-token cookie to identify the session.
+
+Do not unnecessarily require a user ID or session ID from the frontend when these can be identified securely by the authenticated session.
+
+If an explicit logout request body is not required, do not create an unnecessary DTO.
+
+## 8. User profile update DTO and validation
+
+Users can update their name only.
+
+Expected editable field:
+
+- `name`
+
+Validation requirements:
+
+- Name is optional in the request, but must be supplied.
+- Name must not be empty or contain only whitespace.
+- Trim unnecessary whitespace.
+- Allow normal spaces between words.
+- Reject unexpected fields.
+
+Important restrictions:
+
+- Users must NOT be allowed to change their email through the profile update API.
+- Do not allow users to update their role, verification status, password hash or database identifiers through this DTO.
+- Do not include email-change validation or email-change functionality.
+
+## 9. Password change DTO and validation
+
+This is for a logged-in user who knows their current password.
+
+Expected fields:
+
+- `currentPassword`
+- `newPassword`
+- `confirmPassword`
+
+Validation requirements:
+
+- All three fields are required.
+- All must be non-empty.
+- New password must have at least 8 characters.
+- `newPassword` and `confirmPassword` must match.
+- New password must be different from the current password where practical to validate.
+- Do not trim or modify passwords.
+
+Actual current-password verification and password hashing belong to UsersService.
+
+## 10. Forgot password DTO and validation
+
+This feature is for users who have forgotten their existing password and cannot log in.
+
+Expected field:
+
+- `email`
+
+Validation requirements:
+
+- Email is required.
+- Email must have a valid format.
+- Normalize email by trimming and converting it to lowercase.
+
+The schema should validate only the email input.
+
+Actual account lookup, OTP generation, OTP hashing and email delivery belong to the service layer.
+
+For security, the API should eventually return a generic response that does not reveal whether an email address has a registered account.
+
+## 11. Reset password DTO and validation
+
+This feature is used after the user requests a password reset and receives an OTP through email.
+
+Expected fields:
+
+- `email`
+- `otp`
+- `newPassword`
+- `confirmPassword`
+
+Validation requirements:
+
+- Email must have a valid format and be normalized.
+- OTP must contain exactly six numeric digits.
+- New password must contain at least 8 characters.
+- Confirm password must match new password (New Password must be different from older one).
+- Password values must not be trimmed or modified.
+- Reject unexpected fields.
+
+Actual OTP verification, OTP expiry, one-time use, password hashing and password update belong to the service layer.
+
+The password-reset OTP must be distinguishable from a registration-verification OTP. Do not allow an OTP issued for one purpose to be used for another purpose.
+
+Inspect the existing Otp Sequelize model to determine whether it supports an OTP purpose/type field. Do not modify the model or migrations in this step. If the existing model does not support this distinction, report it as a requirement for a later database change.
+
+## 12. Recommended folder structure
+
+Follow existing project conventions. If no suitable structure exists, use:
+
+src/
+auth/
+dto/
+register.dto.ts
+verify-otp.dto.ts
+resend-otp.dto.ts
+login.dto.ts
+forgot-password.dto.ts
+reset-password.dto.ts
+refresh-token.dto.ts (only if needed)
+schemas/
+register.schema.ts
+verify-otp.schema.ts
+resend-otp.schema.ts
+login.schema.ts
+forgot-password.schema.ts
+reset-password.schema.ts
+refresh-token.schema.ts (only if needed)
+
+users/
+dto/
+update-profile.dto.ts
+change-password.dto.ts
+schemas/
+update-profile.schema.ts
+change-password.schema.ts
+
+Important:
+
+- Existing Sequelize database models are separate from these Zod schemas.
+- Do not rename existing model files such as `otps.models.ts`.
+- Do not create database models inside the Zod schemas folder.
+- Do not create empty or unnecessary DTOs and schemas.
+- Inspect existing naming conventions before creating files.
+
+## 13. Implementation guidelines
+
+- Use Zod for validation.
+- Use the installed Zod version and its supported APIs.
+- Keep schemas and DTOs properly connected.
+- Avoid duplicating validation rules in multiple places.
+- Use TypeScript types inferred from Zod schemas wherever appropriate.
+- Follow existing ESM and import-alias conventions.
+- Use clear and consistent naming.
+- Keep validation errors understandable and suitable for API responses.
+- Keep authentication business logic inside services, not DTOs or schemas.
+- Do not introduce class-validator or class-transformer.
+- Do not add unnecessary dependencies.
+- Ensure unexpected fields are rejected consistently.
+- Keep password validation consistent between registration, password change and password reset where appropriate.
+
+## 14. Important restrictions
+
+For this task, implement ONLY Step 02.
+
+- Do not implement registration or login business logic.
+- Do not generate or send OTPs.
+- Do not implement OTP expiry, verification or resend logic.
+- Do not implement password change or forgot-password business logic.
+- Do not implement JWT generation or refresh-token rotation.
+- Do not modify existing database models or migrations.
+- Do not rewrite AuthService or EmailService.
+- Do not create any test files (`.spec.ts` or `.e2e-spec.ts`).
+- Do not modify unrelated modules.
+- Do not perform Git commands, commits, pushes or branch operations.
+
+## 15. Final verification
+
+After implementation:
+
+1. Run the backend TypeScript build.
+2. Fix errors introduced by the changes.
+3. Show all created and modified files.
+4. Explain what each DTO and Zod schema validates.
+5. Show example valid and invalid request bodies for registration, OTP verification, login, forgot password and reset password.
+6. Explain how the DTOs and schemas will be used by controllers in the next implementation steps.
+7. Mention any existing project issues discovered during inspection, particularly whether the Otp model supports separate OTP purposes.
+Do not make anything TTL related things as you mentioned in above step for .env except PENDING_REGISTRATION_TTL_HOURS I added everything.
+
+Do not proceed to Step 03 until I review and approve Step 02.
+
+
+
+node:internal/modules/cjs/loader:1568
+  throw err;
+  ^
+
+Error: Cannot find module 'C:\Users\Khayati Savsani\Desktop\Kata_Event_Booking_System\event-ticket-booking-system\backend\dist\main'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)    
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)
+    at Module._load (node:internal/modules/cjs/loader:1341:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+[9:45:10 am] File change detected. Starting incremental compilation...
+
+don't change anythign else just solve this error and avoid to use any anywhere.
+
+Step 03A: Implement Registration and OTP Authentication Workflows
+
+Step 01 (AuthModule and EmailModule setup) and Step 02 (DTOs and Zod validation schemas) are completed.
+
+Now implement the registration and OTP workflows in my existing NestJS + TypeScript backend.
+
+## 1. Inspect before implementation
+
+Inspect the existing:
+
+- AuthModule and AuthService.
+- AuthController, if present.
+- User, Otp and UserSession Sequelize models.
+- Existing migrations and database configuration.
+- EmailService.
+- DTOs, Zod schemas and ZodValidationPipe.
+- Existing import aliases and project conventions.
+
+Do not assume model field names or properties. Use the actual existing definitions.
+
+## 2. Registration endpoint
+
+Implement `POST /api/auth/register`.
+
+Expected request:
+`{ name, email, password }`
+
+Requirements:
+
+- Apply the existing RegisterDto and Zod validation pipe.
+- Normalize the email and use the validated name.
+- Check whether the email already belongs to a verified account.
+- If a verified account exists, reject registration with an appropriate conflict error.
+- If an unverified account already exists, do not silently overwrite its name or password. Allow the user to continue through the resend OTP workflow.
+- Hash passwords using Argon2id.
+- Create a new unverified USER account.
+- Generate a cryptographically secure six-digit OTP.
+- Hash the OTP before storing it in the database.
+- Set OTP expiry to exactly 59 seconds after issuance.
+- Send the OTP using the existing EmailService.
+- Use database transactions where needed to keep account and OTP records consistent.
+- Avoid sending email while a database transaction is open.
+- Handle email delivery failure without creating duplicate accounts on retry.
+
+## 3. OTP verification endpoint
+
+Implement `POST /api/auth/verify-otp`.
+
+Requirements:
+
+- Apply the existing VerifyOtpDto and Zod validation pipe.
+- Find the account using the normalized email.
+- Verify the OTP securely against its stored hash.
+- Reject incorrect, expired, already-used or otherwise invalid OTPs.
+- Ensure the OTP belongs to registration verification.
+- Mark the OTP as consumed after successful verification.
+- Mark the user's email as verified.
+- Ensure the OTP cannot be reused.
+
+## 4. Resend OTP endpoint
+
+Implement `POST /api/auth/resend-otp`.
+
+Requirements:
+
+- Apply the existing ResendOtpDto and Zod validation pipe.
+- Accept only the email address.
+- Allow resend only for an existing unverified account.
+- Invalidate the previous active registration OTP.
+- Generate a fresh six-digit OTP using a cryptographically secure method.
+- Store only its hash.
+- Set its expiry to exactly 59 seconds after issuance.
+- Send it through EmailService.
+- Add appropriate rate limiting or resend restrictions to prevent abuse.
+
+* Do not create duplicate user accounts.
+  Resend OTP remains disable till the first 59 secs over after that make it enable otherwise the User tries to request many more times and hit the apis again and again.
+
+## 5. Important security and implementation rules
+
+- Use Argon2id for password hashing.
+- Use cryptographically secure random generation for OTPs.
+- Never store plaintext OTPs or passwords.
+- Never return OTPs, password hashes or sensitive database fields in API responses.
+- Use NestJS exceptions with suitable HTTP status codes and if needed then write the message of HTTP status codes in different file of message and from that call the messages accordingly.
+- Keep business logic inside AuthService.
+- Keep HTTP handling inside AuthController.
+- Use the existing Sequelize models and dependency injection conventions.
+- Do not introduce unnecessary dependencies and avoid circular dependencies by making it correct if there is coming any.
+- Preserve the existing project architecture.
+
+## 6. Important restrictions
+
+Implement ONLY registration, OTP verification and OTP resend.
+
+Do not implement:
+
+- Login.
+- JWT generation.
+- Refresh-token rotation.
+- Logout.
+- Forgot-password or reset-password logic.
+- Profile management.
+- New automated test files.
+- Unrelated model or migration changes.
+- Git commands, commits or pushes.
+
+The existing Otp model currently supports only the `REGISTER` purpose. Use that existing purpose for these workflows. We will add `PASSWORD_RESET` through a separate model update and migration when implementing password recovery.
+
+## 7. Final verification
+
+After implementation:
+
+1. Run `npm run build`.
+2. Fix errors introduced by your changes.
+3. Show all created and modified files.
+4. Explain the registration, verification and resend flows in simple steps.
+5. Show the API endpoints and example request/response bodies.
+6. Explain OTP hashing, expiry and one-time-use handling.
+7. Mention any missing configuration or dependency.
+8. Do not proceed to the next implementation part.
+
+
+
+# Task: Fix Registration, Password Validation, OTP Responses and User Enumeration Security
+
+The registration and OTP workflows have been implemented, but testing revealed several validation, response-format and security issues.
+
+Inspect the existing implementation carefully and fix these issues without unnecessarily rewriting working code.
+
+## 1. Fix Full Name Validation
+
+Currently, names containing multiple consecutive spaces are accepted.
+
+Examples:
+
+Valid:
+- `John Doe`
+- `John Michael Doe`
+- `Khush Savsani`
+
+Invalid:
+- `John       Doe`
+- `John  Michael Doe`
+- `   John Doe   ` should be trimmed to `John Doe`, then validated.
+- Empty or whitespace-only names.
+
+Requirements:
+- Trim leading and trailing whitespace.
+- Allow exactly one normal space between words.
+- Reject consecutive spaces between words.
+- Reject tabs, newlines and other whitespace used as separators.
+- Keep the existing minimum and maximum name length rules.
+- Return a clear validation message such as: `Name must contain only single spaces between words.`
+
+Apply this validation consistently wherever a user's name is accepted.
+
+## 2. Strengthen Password Validation
+
+Currently, passwords such as `Abcdefgh` and whitespace-only passwords are accepted.
+
+We need proper password-strength validation.
+
+Requirements:
+- Minimum 8 characters.
+- At least one uppercase letter.
+- At least one lowercase letter.
+- At least one numeric digit.
+- At least one special character.
+- Reject passwords containing only whitespace.
+- Do not trim or silently modify passwords.
+- Keep password values unchanged before hashing.
+- Apply consistent password-strength rules to:
+  - Registration.
+  - Password change.
+  - Forgot-password reset.
+
+Use understandable custom validation messages.
+
+Important:
+- Do not expose the exact minimum-length rule in the error message.
+- For an insufficient password length, show a message such as `Password length is inappropriate.`
+- For other strength failures, show `Password does not meet the required security standards.`
+- Do not reveal unnecessary password-policy details through verbose errors.
+
+Keep login validation separate. Login should validate that a password is present and has the expected input format, but must not reject an existing user's password merely because it does not satisfy newly introduced registration-strength rules. Never modify existing passwords during login.
+
+## 3. Prevent Email Account Enumeration
+
+This is a critical security requirement.
+
+Currently, API responses reveal whether:
+- An email belongs to an already verified user.
+- An email belongs to an unverified user.
+- An email does not exist in the database.
+
+This information must not be exposed to other users.
+
+### A. Registration endpoint
+
+`POST /api/auth/register`
+
+Current problem:
+- Verified email returns `409` with an explicit message saying the account is already registered and verified.
+- Pending email returns a different message revealing that an unverified account exists.
+
+Required behavior:
+
+- Do not reveal whether an email already exists.
+- Do not reveal whether an existing account is verified or pending.
+- Use a consistent generic response message and appropriate consistent HTTP status for duplicate, pending and new registration requests.
+- For a new eligible registration, create the account and send the verification OTP.
+- For an existing pending account, do not overwrite its existing name or password.
+- If the existing pending account is eligible for another OTP, issue it according to the existing cooldown rules.
+- For an already verified account, do not create another account or send a registration OTP.
+- Do not expose database lookup results through response messages.
+
+Use a generic message such as:
+
+`If this email address is eligible for registration, verification instructions will be sent.`
+
+### B. Resend OTP endpoint
+
+`POST /api/auth/resend-otp`
+
+Current problem:
+- Unknown email returns `404`.
+- Verified email returns `409`.
+- These responses reveal account existence and verification status.
+
+Required behavior:
+
+- Use the same generic success response for unknown, verified and pending email addresses.
+- Do not reveal whether an account exists.
+- Do not reveal whether an account is verified.
+- Send an OTP only when an existing unverified account is eligible.
+- Respect the existing 59-second cooldown.
+- If the cooldown has not elapsed, do not issue another OTP.
+- Do not expose `retryAfterSeconds`, stored expiry timestamps or account information to the caller.
+- Do not create unnecessary database records for unknown or verified emails.
+
+Suggested generic message:
+
+`If this email address requires verification, an OTP will be sent.`
+
+The API response must not disclose which internal condition occurred.
+
+### C. OTP verification endpoint
+
+`POST /api/auth/verify-otp`
+
+Current problem:
+- Already verified email returns an explicit `409` message.
+- Other conditions can produce different responses that reveal account state.
+
+Required behavior:
+
+- Use a consistent generic error response for:
+  - Unknown email.
+  - Incorrect OTP.
+  - Expired OTP.
+  - Already consumed OTP.
+  - OTP belonging to another email.
+  - Already verified account.
+  - OTP not found.
+
+Suggested message:
+
+`Invalid or expired verification code.`
+
+Do not tell the caller whether the email exists or is already verified.
+
+Keep the actual internal validation and security checks intact.
+
+## 4. Simplify API Responses
+
+Currently, registration returns:
+
+- User ID.
+- User name.
+- User email.
+- Role.
+- Email verification status.
+- OTP server time.
+- OTP expiry time.
+- OTP expiry duration.
+
+We do not want these details exposed in registration or resend responses.
+
+For successful registration and resend requests, return only a simple response:
+
+```json
+{
+  "message": "OTP sent successfully."
+}
+```
+
+For generic registration/resend responses, use the appropriate generic message described above.
+
+Do not return:
+- User objects.
+- User IDs.
+- Email addresses.
+- User roles.
+- Verification status.
+- OTP timing information.
+- OTP values.
+- Password hashes.
+- Internal database information.
+
+For OTP verification, return only a success message:
+
+```json
+{
+  "message": "Email verification successful."
+}
+```
+
+For invalid OTP verification, return only the generic error message.
+
+Update response interfaces and types accordingly. Remove unnecessary response fields that are no longer exposed.
+
+## 5. Fix the Existing Pending Registration Behavior
+
+During testing, the following happened:
+
+1. A user registered with an email and password.
+2. The account remained unverified.
+3. Another registration request was submitted using the same email but a different password.
+4. The request succeeded even when the new password contained only spaces.
+
+Requirements:
+
+- Validation must reject whitespace-only passwords before reaching AuthService.
+- Existing pending accounts must never have their original name or password silently overwritten.
+- Existing pending accounts should use the resend/cooldown workflow.
+- Never return the stored user's details.
+- Never reveal whether the email belongs to a pending or verified account.
+
+## 6. Preserve OTP Security
+
+Do not weaken existing OTP security.
+
+Keep:
+- Cryptographically secure six-digit OTP generation.
+- Argon2id OTP hashing.
+- Exactly 59 seconds of OTP validity.
+- One-time OTP consumption.
+- Registration OTP purpose validation.
+- Previous active OTP invalidation when a new OTP is issued.
+- Existing resend cooldown.
+
+Review concurrent resend requests and ensure that two simultaneous requests cannot bypass the cooldown and issue multiple active OTPs.
+
+## 7. Additional Security Requirements
+
+- Use consistent response status codes and response structures for account-enumeration-sensitive cases.
+- Avoid logging plaintext OTPs, passwords or sensitive account information.
+- Avoid exposing internal exception messages or database errors.
+- Keep validation errors separate from business-logic errors.
+- Keep proper NestJS exception handling.
+- Preserve database transactions.
+- Do not compromise existing password hashing or OTP verification.
+- Avoid unnecessary changes to unrelated modules.
+
+## 8. Files to Inspect
+
+Inspect the actual existing files before making changes, particularly:
+
+- `auth-fields.schema.ts`
+- `register.schema.ts`
+- `login.schema.ts`
+- `change-password.schema.ts`
+- `reset-password.schema.ts`
+- Related DTO files.
+- `zod-validation.pipe.ts`
+- `auth.service.ts`
+- `auth.controller.ts`
+- `auth.messages.ts` or the existing message constants file.
+- User and OTP models.
+- Relevant modules and configuration.
+
+Do not assume these filenames or structures if my current project differs.
+
+Update shared validation primitives where appropriate so that validation rules are not duplicated.
+
+## 9. Important Restrictions
+
+- Do not implement login, refresh-token rotation or logout in this task.
+- Do not implement forgot-password or reset-password business logic.
+- Do not modify unrelated database models or migrations.
+- Do not introduce unnecessary dependencies.
+- Do not create automated test files.
+- Do not perform Git operations, commits or pushes.
+- Preserve existing project naming conventions and architecture.
+- Do not rewrite unrelated working code.
+
+## 10. Final Verification
+
+After making the changes:
+
+1. Run `npm run build`.
+2. Verify the existing test suite still passes without creating new test files.
+3. List all modified files.
+4. Explain each issue fixed.
+5. Show valid and invalid password examples.
+6. Show valid and invalid full-name examples.
+7. Show the expected registration, resend and verification API responses.
+8. Explain how account enumeration is prevented.
+9. Explain how existing pending accounts are handled.
+10. Mention any remaining security limitations honestly.
+
+Implement only the requested fixes. Do not proceed to the next implementation step.
+
+
+# Step 03B: Implement Login, Session Creation and JWT Access Token Generation
+
+Step 01 (AuthModule and EmailModule), Step 02 (DTOs and Zod Validation Schemas), and Step 03A (Registration and OTP Verification) are completed.
+
+Now implement ONLY the login workflow and session/access-token creation in my existing NestJS + TypeScript backend.
+
+## 1. Inspect the existing implementation first
+
+Before making changes, inspect:
+
+- `AuthModule`
+- `AuthController`
+- `AuthService`
+- `User` Sequelize model
+- `Otp` Sequelize model
+- `UserSession` Sequelize model
+- Existing migrations
+- Login DTO and Zod schema
+- `AUTH_MESSAGES` constants
+- JWT configuration in `ConfigModule`
+- Existing cookie and authentication configuration
+- Installed dependencies and TypeScript configuration
+
+Do not assume model fields, environment variables, cookie names or existing implementations without checking them.
+
+Preserve the current project architecture, naming conventions and working registration/OTP functionality.
+
+## 2. Login endpoint
+
+Implement:
+
+`POST /api/auth/login`
+
+Expected request:
+
+```json
+{
+  "email": "john@example.com",
+  "password": "StrongPassword123!"
+}
+```
+
+Requirements:
+
+- Apply the existing `LoginDto` and `ZodValidationPipe`.
+- Normalize the email.
+- Find the corresponding user.
+- Verify the submitted password against `password_hash` using `argon2.verify()`.
+- Reject login if the email is not verified.
+- Never create a session for an unverified account.
+- Never reveal whether an email exists, whether its account is verified, or whether its password is incorrect.
+- Use a consistent generic error message for unknown email, incorrect password and unverified account.
+- Use an appropriate HTTP status code consistently for these authentication failures.
+- Do not reveal internal database or Argon2 errors.
+- Never return password hashes or sensitive user information.
+
+Suggested generic error message:
+
+`Invalid email or password.`
+
+Do not apply registration password-strength validation during login. Existing users must be able to log in with passwords that were accepted under an older password policy.
+
+## 3. One active session per user
+
+Our agreed authentication design allows only ONE active session per user.
+
+When a verified user logs in:
+
+1. Generate a cryptographically secure session ID.
+2. Generate a cryptographically secure opaque refresh token.
+3. Hash the refresh token before storing it.
+4. Revoke the user's previous active session if any.
+5. Create a new active `UserSession` record.
+6. Store the refresh token hash and appropriate expiry information.
+7. Associate the session with the user.
+8. Use the session ID in the new access token.
+
+Important:
+
+- Inspect the actual `UserSession` model and migration before implementation.
+- Use the existing column names and status/revocation fields.
+- Do not store the plaintext refresh token.
+- Do not store the refresh token in JWT format.
+- Do not expose the refresh token in JSON responses.
+- Use a database transaction for revoking the previous session and creating the new session.
+- Ensure concurrent login requests cannot leave multiple active sessions for the same user. Use suitable database locking or another reliable approach based on the actual database model.
+- Do not revoke a session belonging to another user.
+
+## 4. Refresh token design
+
+The refresh token must be:
+
+- An opaque random string.
+- Generated using `node:crypto`.
+- Cryptographically secure.
+- Stored only as a hash in the database.
+- Associated with a specific user session.
+- Valid for 7 days by default, configurable through environment configuration.
+
+Use an appropriate SHA-256 hash for the high-entropy random refresh token, unless the existing implementation already establishes another suitable secure hashing approach.
+
+Do not use Argon2 for refresh-token hashing unnecessarily.
+
+Use a clear configuration name such as `SESSION_REFRESH_TTL` or follow the existing project convention.
+
+Do not use JWT signing configuration for the opaque refresh token.
+
+Step 03C will implement refresh-token validation and rotation. Do not implement that endpoint now.
+
+## 5. JWT access token generation
+
+Generate a JWT access token using the existing `JwtService`.
+
+JWT claims must include:
+
+```json
+{
+  "sub": "user-uuid",
+  "role": "USER",
+  "sid": "session-uuid"
+}
+```
+
+Requirements:
+
+- `sub` contains the user ID.
+- `role` contains the user's current role.
+- `sid` contains the newly created session ID.
+- Use standard JWT `iat` and `exp` claims.
+- Access token expiry should be 15 minutes by default and configurable.
+- Use the existing `JWT_ACCESS_SECRET` configuration.
+- Never include password hashes, refresh tokens, OTPs or unnecessary personal information in JWT claims.
+- Never hardcode JWT secrets.
+
+## 6. Secure HttpOnly cookies
+
+Our browser-based authentication design uses Secure, HttpOnly cookies.
+
+After successful login:
+
+- Set the access token in an HttpOnly cookie.
+- Set the opaque refresh token in a separate HttpOnly cookie.
+- Set `Secure` appropriately for the deployment environment.
+- Use an appropriate `SameSite` policy.
+- Set cookie expiration according to the corresponding token/session expiry.
+- Set appropriate cookie paths and avoid unnecessarily broad cookie exposure.
+- Ensure cookie names and options are centralized and reusable for the upcoming refresh and logout implementations.
+- Never send either token in the JSON response.
+- Never store authentication tokens in localStorage or sessionStorage.
+
+Inspect the current NestJS HTTP adapter and cookie configuration before implementation.
+
+If cookie-parser or any required cookie setup is missing, identify and implement the minimum required setup without changing unrelated middleware.
+
+Because authentication uses cookies, identify the CSRF protection requirements. Do not claim HttpOnly cookies alone prevent CSRF.
+
+## 7. Login response
+
+Keep the response minimal.
+
+Successful login:
+
+```json
+{
+  "message": "Login successful."
+}
+```
+
+Do not return:
+
+- Access token.
+- Refresh token.
+- Password hash.
+- User database record.
+- Session record.
+- OTP information.
+- Unnecessary personal information.
+
+The frontend can retrieve the logged-in user's profile through a separate authenticated endpoint in the later Users module implementation.
+
+## 8. Error handling
+
+Use appropriate NestJS exceptions.
+
+Requirements:
+
+- Unknown email and incorrect password must return the same generic authentication error.
+- Unverified accounts must receive the same generic authentication error.
+- Database failures must not expose internal SQL or database details.
+- Never expose sensitive information in logs.
+- Do not log plaintext passwords or tokens.
+- Keep HTTP messages in the existing `AUTH_MESSAGES` constants file.
+- Preserve the existing anti-enumeration approach.
+
+## 9. Important restrictions
+
+Implement ONLY Step 03B.
+
+Do not implement:
+
+- Refresh-token endpoint or rotation.
+- Logout.
+- JWT strategy or authentication guards.
+- RolesGuard or role decorators.
+- Forgot-password or reset-password.
+- User profile APIs.
+- Event or booking modules.
+- New automated test files.
+- Unrelated model or migration changes.
+- Git commands, commits, pushes or branch operations.
+
+Do not rewrite the existing registration, OTP verification or resend functionality unless a directly related integration issue makes it necessary. If a database change is required, explain why before making it.
+
+Do not install dependencies that are already installed.
+
+## 10. Final verification
+
+After implementation:
+
+1. Run `npm run build`.
+2. Run the existing `npm test` suite without creating new test files.
+3. Fix errors introduced by your changes.
+4. List all created and modified files.
+5. Explain the complete login flow in simple steps.
+6. Explain how the previous active session is revoked.
+7. Explain refresh-token generation and hashing.
+8. Explain JWT claims and expiration.
+9. Explain access and refresh cookie settings.
+10. Show example Postman requests and responses.
+11. List required environment variables without exposing their actual secret values.
+12. Mention any remaining security limitations, especially CSRF protection and login rate limiting.
+
+Avoid use of any anywhere. And make sure that to avoid circular dpenndencies if there is coming and solve it properly fdon't use forwardRef directly find better way to solve it and don't make patch work in logic and any code and properly import .ts files not like this import { AUTH_MESSAGES } from '@/auth/constants/auth.messages.js';
+import { RegisterDto } from '@/auth/dto/register.dto.js'; everywhere .js basd files if there is neccessarliy comes then it is ok but not everywhere.
+
+Stop after completing Step 03B. Do not proceed to Step 03C.
+
+
+# Authentication Review and Targeted Improvements — Steps 03A and 03B
+
+Review my existing NestJS + TypeScript authentication implementation. I have completed registration, OTP verification, OTP resend, and login.
+
+I have shared the following files for review:
+
+- `auth.controller.ts`
+- `auth-cookies.ts`
+- `auth.service.ts`
+- `user-session.model.ts`
+- `otp.model.ts`
+- `login.dto.ts`
+- `auth.module.ts`
+- Relevant existing database migrations
+
+Do not rewrite the authentication system. Preserve the current architecture, naming conventions, working functionality, and existing business rules.
+
+## 1. Database migration verification
+
+Inspect the actual migration that creates `user_sessions`.
+
+Verify that it creates the partial unique index equivalent to:
+
+`CREATE UNIQUE INDEX user_sessions_active_user_unique_idx ON user_sessions (user_id) WHERE revoked_at IS NULL;`
+
+Requirements:
+
+- The index must enforce at most one active session per user.
+- Historical revoked sessions must remain allowed.
+- The model and migration definitions must match.
+- If the index is missing, create a separate migration to add it.
+- Do not modify existing migration history.
+- Do not enable Sequelize synchronization.
+
+Also verify the actual OTP and session table columns against their Sequelize models.
+
+## 2. Login improvements
+
+Review `AuthService.login()`.
+
+- Use the locked user's ID and current role when constructing the JWT payload.
+- Do not rely on potentially outdated role information from the earlier user lookup.
+- Ensure a JWT signing failure cannot leave a newly created active session behind when the client never receives its tokens.
+- Preserve atomic revocation of the previous session and creation of the new session.
+- Preserve the existing one-active-session-per-user rule.
+- Do not change the current login response or expose tokens in JSON.
+
+## 3. JWT and cookie expiry consistency
+
+Review `auth-cookies.ts` and `auth.module.ts`.
+
+Requirements:
+
+- Validate required JWT configuration during application startup.
+- Avoid using TypeScript casts as a substitute for runtime validation.
+- Ensure JWT expiry and cookie maxAge are calculated from the same validated configuration values.
+- Support the existing intended duration formats, such as `15m` and `7d`.
+- Reject invalid or unsupported duration configuration clearly rather than silently creating mismatched expiries.
+- Preserve current defaults of 15 minutes for access tokens and 7 days for refresh tokens.
+- Prefer `SESSION_REFRESH_TTL` or `REFRESH_TOKEN_TTL` for the opaque refresh token instead of `JWT_REFRESH_EXPIRES_IN`.
+- Update environment examples consistently. Do not expose or invent secret values.
+
+Preserve the existing cookie names and intended paths:
+
+- `access_token`: path `/`
+- `refresh_token`: path `/api/auth`
+
+Keep HttpOnly and the existing environment-dependent Secure behavior.
+
+Do not change SameSite behavior without explaining the frontend deployment implications and CSRF requirements.
+
+## 5. Preserve current OTP design
+
+Do not add PASSWORD_RESET yet.
+
+Keep the existing REGISTER OTP purpose and 59-second expiry.
+
+Do not change registration validation or password hashing rules unless a directly related bug is found.
+
+## 6. Security limitations
+
+Identify the remaining requirements for:
+
+- Login rate limiting.
+- OTP verification attempt limits.
+- CSRF protection for cookie-based authentication.
+- CORS configuration for the frontend/backend deployment.
+- Safe email delivery retries.
+
+Do not implement unrelated security modules in this task.
+
+## 7. Restrictions
+
+- Do not implement Step 03C.
+- Do not implement refresh-token rotation or logout.
+- Do not implement JWT strategies or guards.
+- Do not implement forgot-password or reset-password.
+- Do not modify event or booking modules.
+- Do not create new automated test files.
+- Do not perform Git operations.
+- Do not install already-installed dependencies.
+- Do not change working registration/login API response formats.
+
+If a database migration is necessary, explain the reason and provide the migration.
+
+## 8. Verification
+
+Run:
+
+1. `npm run build`
+2. `npm test`
+
+Report:
+
+- Files created and modified.
+- Migration changes.
+- Exact configuration variables required.
+- Any behavior changes.
+- Build and test results.
+- Remaining security limitations.
+
+Stop after this review and these targeted improvements.
+
+# Complete Authentication Implementation — Step 03C and Step 03D
+
+I have already implemented the following authentication functionality:
+
+- User registration.
+- Email OTP verification.
+- OTP resend.
+- Login.
+- Argon2id password hashing.
+- JWT access tokens.
+- Opaque refresh tokens.
+- Database-backed user sessions.
+- HttpOnly access and refresh cookies.
+- One active session per user.
+
+Now implement **Step 03C and Step 03D together** as one complete, consistent authentication implementation.
+
+Do not start coding immediately. First inspect the existing project structure, source files, database models, migrations, authentication implementation, TypeScript configuration, package configuration, and existing tests. Understand the current architecture and reuse the existing implementation wherever appropriate.
+
+The objective is to complete refresh-token rotation, logout, JWT authentication, current-user access, and role-based authorization without breaking the existing functionality.
+
+---
+
+## 1. Strict coding and architecture rules
+
+These rules are mandatory throughout the implementation.
+
+### TypeScript rules
+
+- Do not use `any` anywhere as a type.
+- Do not use `as any`, `@ts-ignore`, or similar shortcuts to bypass TypeScript errors.
+- Use proper interfaces, types, generics, and type guards.
+- Avoid unnecessary type assertions and unsafe type conversions.
+- Properly type request objects, JWT payloads, authenticated users, service responses, and database-related values.
+- Do not weaken TypeScript compiler settings to make the build pass.
+
+### Import and file-extension rules
+
+- Use `.ts` extensions for imports that reference TypeScript source files, wherever the project's TypeScript and Node.js build configuration supports this.
+- Configure TypeScript/NestJS compilation correctly so that the emitted JavaScript can resolve the imports at runtime.
+- Do not mechanically use `.js` extensions for every TypeScript source import.
+- Files that are genuinely JavaScript configuration files may retain `.js` or `.cjs` extensions where appropriate.
+- Keep import conventions consistent throughout the project.
+- Do not change the module system unnecessarily.
+
+### Dependency rules
+
+- Avoid circular dependencies between modules, services, guards, strategies, and decorators.
+- Design module dependencies in a clear, one-directional manner.
+- Do not use `forwardRef()` merely to hide a circular dependency. Prefer restructuring the dependencies.
+- Do not introduce unnecessary module-to-module dependencies.
+- Keep authentication-related shared types and decorators in appropriate locations.
+
+### Implementation rules
+
+- Do not create temporary workarounds or patch-based implementations.
+- Do not add duplicate services, duplicate guards, duplicate decorators, or duplicate authentication logic.
+- Do not rewrite working registration or login functionality unnecessarily.
+- Do not rename existing files or folders without a genuine technical reason.
+- Do not duplicate configuration values across multiple files.
+- Do not introduce unnecessary abstractions or overengineering.
+- Follow the existing naming conventions and folder structure.
+- Keep responsibilities separated between controllers, services, guards, strategies, decorators, models, and schemas.
+
+If an existing implementation needs correction to support the complete flow, make the correction properly rather than adding another workaround on top of it.
+
+---
+
+# PART A — STEP 03C: Refresh Token Rotation and Logout
+
+## 2. Refresh token API
+
+Implement:
+
+`POST /api/auth/refresh`
+
+The refresh token must be read exclusively from the existing HttpOnly refresh-token cookie.
+
+Do not accept the refresh token from the request body, query parameters, or authorization header.
+
+### Required refresh flow
+
+1. Read the refresh token from the configured refresh cookie.
+2. If the cookie is missing or invalid, reject the request with an appropriate generic authentication error.
+3. Hash the supplied refresh token using the same hashing mechanism already used during login.
+4. Find the corresponding active session using the stored refresh-token hash.
+5. Validate that the session:
+   - Exists.
+   - Has not been revoked.
+   - Has not expired.
+6. Perform the rotation inside a database transaction.
+7. Lock the relevant session row so concurrent refresh requests cannot successfully rotate the same token.
+8. Recheck the old token hash and session status after acquiring the lock.
+9. Generate a new cryptographically secure opaque refresh token.
+10. Store only its hash in the database. Never store the raw refresh token.
+11. Update the existing session with the new refresh-token hash and a renewed expiry.
+12. Preserve the existing session ID.
+13. Generate a new access JWT using the correct user ID, current role, and existing session ID.
+14. Set the newly generated access and refresh tokens in their respective HttpOnly cookies.
+15. Return only a success message in the JSON response.
+
+### Important security requirements
+
+- Refresh-token rotation must be atomic.
+- Two concurrent requests using the same old refresh token must not both succeed.
+- The old refresh token must become invalid immediately after successful rotation.
+- Do not create another session during refresh.
+- Do not allow refresh of revoked or expired sessions.
+- Never expose access or refresh tokens in response JSON.
+- Never log raw tokens.
+- Handle JWT signing failures without leaving the database in a state where a token has been rotated but the client cannot receive the corresponding cookies.
+- Use the existing session model and database constraints.
+- Preserve the one-active-session-per-user rule.
+
+If token reuse detection is implemented, make sure it does not incorrectly revoke a valid session because of an ordinary concurrent refresh request. Explain the chosen behavior.
+
+---
+
+## 3. Logout API
+
+Implement:
+
+`POST /api/auth/logout`
+
+### Required logout flow
+
+1. Read the refresh token from the existing refresh-token cookie.
+2. If a valid active session matches the token hash, revoke that session.
+3. Perform the database update safely and transactionally.
+4. If the cookie is missing, invalid, expired, or already revoked, handle the request safely.
+5. Always clear both authentication cookies.
+6. Return a generic successful logout message.
+
+Logout should be idempotent. Calling it multiple times must not cause an error simply because the session has already been revoked.
+
+### Cookie clearing requirements
+
+Use the same cookie names and paths already configured in the project:
+
+- Access cookie: `access_token`, path `/`.
+- Refresh cookie: `refresh_token`, path `/api/auth`.
+
+Clear each cookie using matching cookie options, particularly its path, so that the browser actually removes the existing cookie.
+
+Do not return tokens in JSON.
+
+Do not introduce a new authentication mechanism just for logout.
+
+---
+
+# PART B — STEP 03D: JWT Strategy and Authorization
+
+## 4. JWT payload and authenticated user
+
+First inspect the JWT payload currently generated during login.
+
+Preserve the existing payload structure:
+
+- `sub`: user ID.
+- `role`: user role.
+- `sid`: session ID.
+- `iat` and `exp`: JWT timestamps.
+
+Create or reuse a properly typed JWT payload interface.
+
+Create or reuse a properly typed authenticated-user interface for information exposed to authenticated controllers.
+
+The authenticated-user object should contain only the information required by the application, such as:
+
+- User ID.
+- User role.
+- Session ID.
+
+Do not expose password hashes, refresh-token hashes, OTP data, or other sensitive database fields.
+
+Validate the JWT payload properly. Do not blindly trust an untyped decoded JWT object.
+
+---
+
+## 5. JWT Strategy
+
+Implement the Passport JWT strategy using the existing authentication configuration.
+
+Requirements:
+
+- Extract the access token from the existing `access_token` HttpOnly cookie.
+- Do not require the frontend to send the access token in localStorage or request JSON.
+- Use the same validated JWT secret and expiry configuration already used by the login implementation.
+- Validate the JWT payload structure.
+- Validate the user and session associated with the token.
+- Reject tokens belonging to revoked, expired, or nonexistent sessions.
+- Reject tokens belonging to nonexistent or soft-deleted users.
+- Ensure that the session ID (`sid`) in the JWT matches an active session belonging to the same user.
+- Use the current user role from the database rather than blindly trusting a potentially outdated role claim.
+- Return the properly typed authenticated-user object from the strategy's validation method.
+
+### Important
+
+Because the application allows only one active session per user, logging in from another device or browser must invalidate the previous session's access token as well.
+
+Do not validate JWT signatures alone. The corresponding database session must also be active.
+
+Keep the strategy independent of unnecessary services and modules. Avoid circular dependencies.
+
+---
+
+## 6. JWT Authentication Guard
+
+Implement the JWT authentication guard.
+
+Expected responsibility:
+
+- Protect routes that require authentication.
+- Use the existing Passport JWT strategy.
+- Reject requests with missing, invalid, expired, or revoked access tokens.
+- Allow valid authenticated requests to continue.
+- Ensure the authenticated-user object is available to the controller.
+
+Use the project's existing NestJS conventions.
+
+Do not add duplicate authentication checks inside every controller.
+
+---
+
+## 7. Current User Decorator
+
+Implement a reusable decorator:
+
+`@CurrentUser()`
+
+It should retrieve the authenticated-user object populated by the JWT strategy.
+
+It must support usage such as:
+
+```ts
+@Get('me')
+@UseGuards(JwtAuthGuard)
+getProfile(@CurrentUser() user: AuthenticatedUser) {
+  return this.usersService.getProfile(user.id);
+}
+```
+
+The example illustrates the intended usage. Adapt property names to the actual authenticated-user interface.
+
+Requirements:
+
+- Proper TypeScript typing.
+- No `any`.
+- No direct database queries inside the decorator.
+- No authentication logic inside the decorator.
+
+---
+
+## 8. Roles Decorator
+
+Implement a reusable decorator:
+
+`@Roles(...)`
+
+It should accept one or more existing user roles.
+
+For example:
+
+```ts
+@Roles(UserRole.ADMIN)
+```
+
+Use the existing user-role enum. Do not create another role enum if one already exists.
+
+Store role metadata using NestJS metadata conventions.
+
+Do not hardcode role names in multiple places.
+
+---
+
+## 9. Roles Guard
+
+Implement a reusable `RolesGuard`.
+
+Responsibilities:
+
+1. Read the required roles from the route or controller metadata.
+2. Allow access when no role restriction is defined.
+3. Retrieve the authenticated user from the request.
+4. Check the user's current role against the required roles.
+5. Allow authorized users.
+6. Reject authenticated users who do not have the required role with HTTP 403 Forbidden.
+
+Important distinctions:
+
+- Missing or invalid authentication: HTTP 401 Unauthorized.
+- Authenticated user without the required role: HTTP 403 Forbidden.
+
+The RolesGuard must not independently implement JWT verification. Authentication must be handled by the JWT strategy and authentication guard.
+
+Ensure the guard works with both controller-level and route-level role metadata.
+
+---
+
+## 10. Module integration
+
+Integrate the new strategy, guards, decorators, and types into the existing module structure.
+
+Inspect the current modules before deciding where each file belongs.
+
+Expected logical structure, subject to existing conventions:
+
+```text
+src/
+  auth/
+    strategies/
+      jwt.strategy.ts
+    guards/
+      jwt-auth.guard.ts
+      roles.guard.ts
+    decorators/
+      roles.decorator.ts
+
+  common/
+    decorators/
+      current-user.decorator.ts
+    interfaces/
+      authenticated-user.interface.ts
+    interfaces/
+      jwt-payload.interface.ts
+```
+
+Do not create duplicate folders or files if equivalent files already exist.
+
+Requirements:
+
+- Register the JWT strategy correctly.
+- Register or expose guards appropriately.
+- Ensure the required models are available through Sequelize.
+- Ensure module imports and exports are correct.
+- Keep the dependency graph clean.
+- Avoid circular dependencies.
+- Do not use `forwardRef()` as a shortcut for poor module design.
+
+Do not apply authentication globally to every route unless the existing project architecture explicitly requires it.
+
+Registration, OTP verification, OTP resend, login, refresh, and logout must remain accessible without an access-token guard.
+
+Protected endpoints must explicitly use the authentication guard.
+
+Role-restricted endpoints must use both authentication and role authorization.
+
+---
+
+# PART C — Integration and Security Requirements
+
+## 11. Cookie and configuration consistency
+
+Reuse the existing cookie configuration and environment variables.
+
+Verify that:
+
+- Access and refresh cookie names remain unchanged.
+- Access cookie path remains `/`.
+- Refresh cookie path remains `/api/auth`.
+- Both cookies remain HttpOnly.
+- Secure behavior remains environment-dependent as currently implemented.
+- SameSite behavior is not changed without a clear technical reason.
+- Refresh expiry uses the existing validated refresh-session duration.
+- Cookie maxAge and database session expiry remain consistent.
+- No raw tokens are stored in the database.
+
+Do not introduce duplicate environment variables or hardcoded expiry values.
+
+If the current configuration needs correction, update it consistently across the application and environment example files.
+
+---
+
+## 12. Error handling
+
+Use consistent NestJS HTTP exceptions and the project's existing authentication messages.
+
+Expected behavior:
+
+| Situation | Expected status |
+|---|---:|
+| Missing access token on protected route | 401 |
+| Invalid access token | 401 |
+| Expired access token | 401 |
+| Revoked session | 401 |
+| Missing refresh cookie | 401 |
+| Invalid refresh token | 401 |
+| Expired refresh session | 401 |
+| Successful refresh | 200 |
+| Successful logout | 200 |
+| Authenticated user without required role | 403 |
+
+Do not reveal whether a user, session, or token exists through unnecessarily detailed authentication errors.
+
+Do not expose internal database errors, stack traces, secrets, or token values.
+
+---
+
+## 13. Existing functionality must remain intact
+
+Do not break or unnecessarily modify:
+
+- Registration.
+- OTP generation.
+- OTP verification.
+- OTP resend.
+- Login.
+- Argon2id password hashing.
+- Existing email functionality.
+- Existing user/session models.
+- Existing database migrations.
+- Existing response formats.
+- Existing validation rules.
+
+Do not implement the following in this task:
+
+- Forgot password.
+- Reset password.
+- Change password.
+- Profile management.
+- Event management.
+- Booking management.
+- Frontend implementation.
+- Login rate limiting.
+- OTP rate limiting.
+- New unrelated security modules.
+
+These are separate implementation tasks.
+
+Do not install dependencies that are already installed.
+
+Do not perform Git operations or create commits.
+
+---
+
+# PART D — Verification and Final Report
+
+## 14. Code quality verification
+
+After implementation:
+
+1. Run the production build.
+2. Run the existing test suite.
+3. Fix all errors caused by the implementation.
+4. Check for circular dependencies.
+5. Check for unsafe TypeScript types.
+6. Verify that no `any` type or `as any` has been introduced.
+7. Verify that TypeScript source imports follow the requested `.ts` extension convention and resolve correctly in the compiled application.
+8. Verify that the application starts successfully and connects to PostgreSQL.
+9. Verify that existing registration and login functionality still works.
+
+Do not create new automated test files. Update existing tests only where necessary to keep the existing suite valid.
+
+Do not report a test or build as successful unless it was actually executed and passed.
+
+## 15. Required final report
+
+After completing the implementation, provide a clear report containing:
+
+1. All files created.
+2. All existing files modified.
+3. Purpose of each new guard, strategy, decorator, and interface.
+4. Refresh-token rotation flow.
+5. Logout flow.
+6. How JWT authentication checks the database session.
+7. How role-based authorization works.
+8. How circular dependencies were avoided.
+9. How the `.ts` import convention was handled.
+10. Build results.
+11. Existing test results.
+12. Any remaining limitations or configuration requirements.
+
+---
+
+# PART E — API Testing Guide
+
+At the very end of your report, provide a complete Postman testing guide for all authentication APIs implemented so far.
+
+Include these endpoints:
+
+1. `POST /api/auth/register`
+2. `POST /api/auth/verify-otp`
+3. `POST /api/auth/resend-otp`
+4. `POST /api/auth/login`
+5. `POST /api/auth/refresh`
+6. `POST /api/auth/logout`
+
+Also explain how to test a protected endpoint using the access cookie.
+
+For every endpoint, provide:
+
+- HTTP method.
+- Complete URL using the project's actual configured API prefix and port.
+- Required headers, if any.
+- Exact example JSON request body, if applicable.
+- Whether the endpoint reads cookies.
+- Expected successful HTTP status.
+- Example successful response.
+- Important failure cases and their expected status codes.
+
+For refresh and logout, explicitly explain that the refresh token must come from the HttpOnly cookie and must not be manually added to the JSON body.
+
+### Authentication and authorization testing
+
+Also provide practical examples showing:
+
+- An authenticated request using the access cookie.
+- A request without an access cookie.
+- A request with an expired or revoked session.
+- An ADMIN-only endpoint example using `@Roles(UserRole.ADMIN)`.
+- An authenticated USER attempting to access an ADMIN-only endpoint.
+- The expected difference between HTTP 401 and HTTP 403.
+
+Do not invent existing endpoints just to demonstrate the guards. If no suitable protected endpoint currently exists, provide a small illustrative controller example clearly labelled as an example, without adding an unrelated endpoint to the actual project.
+
+Explain how to use Postman's cookie manager to retain and send the HttpOnly cookies automatically.
+
+Use realistic example values, but do not expose actual secrets, database credentials, or real user information.
+
+Make the testing guide detailed enough that I can follow it manually in Postman without needing to guess request bodies, URLs, cookies, or expected responses.
+
+**Final instruction:** Complete both Step 03C and Step 03D as one coherent implementation. Do not stop after creating files or interfaces. Ensure the entire flow is integrated, type-safe, buildable, and consistent with the existing project architecture.
+
+
+listen I want to know that is there any patch work is there inside auther.service.ts and also want to tell you that test by yourself without open anything else just by yourself and check any other issue is coming or not just do it simple don't be hallucinate for this.
+just do some hard test cases without making any files or opening anything else. 
+
+
+I think you have to check again as because I installed nodemailer and you alos imported .js based files i the files is .ts still so check properl and I think otp is also in hashed formatly storing.
+
+
+STEP 04 — Complete User Management, Password Management, and Admin Seeding
+Implement the complete Step 04 of my Event Ticket Booking System using the existing NestJS + TypeScript + PostgreSQL + Sequelize architecture.
+This is a complete implementation task. Do not implement it as a collection of temporary fixes or partial patches.
+I have already completed:
+User registration.
+Email OTP verification.
+OTP resend.
+Login.
+Refresh-token rotation.
+Logout.
+JWT strategy and authentication guard.
+Current-user decorator.
+Roles decorator and RolesGuard.
+HttpOnly access and refresh cookies.
+Database-backed user sessions.
+Argon2id password hashing.
+Email service using Nodemailer.
+Zod-based request validation.
+Your first responsibility is to inspect the actual implementation of these features. Understand the existing models, DTOs, Zod schemas, services, controllers, migrations, module dependencies, cookie configuration, JWT strategy, guards, and email service.
+Do not assume file names or property names. Use the existing implementation as the source of truth.
+The goal is to complete all the following functionality in one coherent implementation.
+1. Mandatory coding rules
+These rules apply to every file created or modified.
+TypeScript
+Never use any anywhere as a type.
+Do not use as any, @ts-ignore, or other TypeScript bypasses.
+Use proper interfaces, types, generics, and type guards.
+Properly type service methods, controller responses, request data, database values, and JWT-related data.
+Do not weaken TypeScript compiler settings.
+Avoid unnecessary type assertions and unsafe conversions.
+Import conventions
+Use .ts extensions for imports referencing TypeScript source files, wherever the existing TypeScript and Node.js configuration supports this.
+Ensure the compiled application can resolve those imports at runtime.
+Do not mechanically use .js extensions for every TypeScript source file.
+Actual JavaScript configuration files may retain .js or .cjs extensions where appropriate.
+Keep the module system consistent with the existing project.
+Architecture
+Do not introduce circular dependencies.
+Do not use forwardRef() to hide a poorly designed dependency.
+Keep dependencies one-directional and responsibilities separated.
+Reuse existing authentication guards, decorators, interfaces, and services.
+Do not duplicate existing functionality.
+Do not create unnecessary abstractions or modules.
+Do not rename working files without a genuine technical reason.
+Implementation quality
+Do not add patch workarounds or temporary fixes.
+Do not duplicate validation in multiple unrelated layers.
+Do not put database operations inside controllers or decorators.
+Do not put business logic inside DTOs.
+Do not put password hashing inside controllers.
+Do not expose sensitive database fields in API responses.
+Do not rewrite working Step 03 functionality unnecessarily.
+If the current architecture needs a genuine correction to support Step 04, make that correction properly and consistently.
+2. User Management Module
+Inspect the existing User model and user-related module structure.
+Implement the user management functionality using the existing architecture.
+Expected responsibilities:
+UsersController: HTTP endpoints and request handling.
+UsersService: user-related business logic and database operations.
+DTOs and Zod schemas: request validation.
+Existing authentication infrastructure: authentication and authorization.
+Do not create a second user model or duplicate authentication logic.
+2.1 Get current user's profile
+Implement:
+GET /api/users/me
+Requirements:
+Protect this endpoint using the existing JwtAuthGuard.
+Retrieve the authenticated user using the existing @CurrentUser() decorator.
+Fetch the user's current information from the database.
+Return only safe profile information.
+Expected response fields:
+id
+name
+email
+role
+isEmailVerified
+createdAt
+Adapt the actual field names to the existing User model.
+Never return:
+Password hash.
+OTP values or hashes.
+Refresh-token hashes.
+Session secrets.
+Internal security-related fields.
+Return HTTP 200 when successful.
+If the authenticated user no longer exists or has been soft-deleted, reject the request appropriately.
+2.2 Update current user's profile
+Implement:
+PATCH /api/users/me
+Allow the authenticated user to update only their name.
+Requirements:
+Use the existing Zod validation conventions.
+Reuse the existing name validation rules.
+Trim unnecessary outer whitespace.
+Reject empty names.
+Reject names exceeding the existing maximum length.
+Preserve the existing single-space-between-words validation.
+Reject unexpected properties using the existing strict-object validation convention.
+The user must not be able to update:
+Email.
+Password.
+Role.
+Email verification status.
+User ID.
+Session information.
+Do not trust client-supplied user IDs. Always identify the account using the authenticated user's ID.
+Return the updated safe profile information.
+Expected success status: HTTP 200.
+Use a clear success message, such as:
+Profile updated successfully.
+Do not allow a normal USER to modify their role through this endpoint.
+3. Change Password
+Implement:
+PATCH /api/users/me/password
+This endpoint must require authentication.
+Request body
+Use these fields:
+currentPassword
+newPassword
+Use the existing Zod schema and strong-password validation conventions wherever possible.
+Validation requirements
+Both fields are required.
+Current password must not be empty.
+New password must satisfy the existing registration password security rules.
+Do not trim or modify password values.
+Reject a new password that is identical to the current password.
+Reject unexpected request properties.
+Do not introduce weaker password rules for password changes.
+Business logic
+Identify the current user through @CurrentUser().
+Fetch the corresponding user from the database.
+Verify the supplied current password against the stored Argon2id hash.
+If the password is incorrect, return a generic appropriate HTTP 400 or 401 error without exposing sensitive information.
+Hash the new password using the existing Argon2id configuration.
+Update the password hash safely.
+Revoke the user's active sessions so previously issued credentials cannot continue to be used.
+Clear the access and refresh cookies using the existing cookie configuration.
+Return a successful password-change message.
+Because the application currently supports one active session per user, changing the password should revoke that active session too. The user must log in again.
+Perform the password update and session revocation atomically using a database transaction.
+Do not store the plain-text password anywhere.
+Do not return password hashes or tokens.
+Suggested success message:
+Password changed successfully. Please log in again.
+4. Forgot Password
+Implement:
+POST /api/auth/forgot-password
+The existing forgot-password DTO and schema may already exist. Inspect and reuse them if appropriate.
+Request body
+{ "email": "user@example.com" }
+Required business logic
+Normalize the email using the existing email normalization rules.
+Find the corresponding eligible user.
+If the account exists and is eligible for password recovery:
+Generate a cryptographically secure six-digit OTP.
+Hash the OTP before storing it.
+Store it using the existing OTP model.
+Use the new PASSWORD_RESET OTP purpose.
+Set the expiry according to the existing OTP expiry policy.
+Send the OTP using the existing EmailService.
+Do not overwrite or consume an existing REGISTER OTP when generating a password-reset OTP.
+Ensure the OTP purpose is checked during verification.
+Do not expose whether the email exists, whether it is verified, or whether it is eligible for recovery.
+Anti-enumeration requirement
+Return the same generic HTTP status and response message for:
+Existing eligible email.
+Unknown email.
+Unverified account.
+Other ineligible account states.
+Use a message such as:
+If an account is eligible for password recovery, password reset instructions will be sent.
+Expected status: HTTP 200.
+Do not reveal account existence through different response messages or status codes.
+Keep email delivery outside the database transaction, following the existing email-delivery architecture.
+Handle email delivery failures safely. Do not leave the account in a state where an unexpired OTP prevents a user from requesting another OTP but the email was never delivered.
+Do not log OTP values or password data.
+5. Reset Password
+Implement:
+POST /api/auth/reset-password
+Use the existing reset-password DTO and Zod schema if they are suitable. Otherwise, update them consistently.
+Request body
+{ "email": "user@example.com", "otp": "123456", "newPassword": "NewPassword@123" }
+Validation requirements
+Email must follow the existing normalized email validation.
+OTP must contain exactly six numeric digits.
+New password must satisfy the existing strong-password validation.
+Do not trim or modify password values.
+Reject unexpected fields.
+Use clear field-level validation messages without exposing internal details.
+Business logic
+Normalize the email.
+Find the eligible user.
+Find the latest applicable OTP for that user with purpose PASSWORD_RESET.
+Ensure the OTP exists and has not been consumed.
+Ensure the OTP has not expired.
+Compare the submitted OTP against the stored hash using the existing OTP verification approach.
+Reject invalid, expired, or previously consumed OTPs with one generic error.
+Hash the new password using Argon2id.
+Update the user's password.
+Mark the OTP as consumed.
+Revoke all active sessions for the user.
+Complete the password update, OTP consumption, and session revocation atomically.
+After successful password reset:
+The old password must no longer work.
+The new password must work at login.
+Existing access tokens must no longer work.
+Existing refresh tokens must no longer work.
+The user must log in again.
+Do not automatically log the user in after password reset.
+Suggested success message:
+Password reset successfully. Please log in with your new password.
+Expected status: HTTP 200.
+For all invalid OTP conditions, use one generic message such as:
+Invalid or expired password reset code.
+Do not reveal whether the email exists or whether the submitted OTP was previously consumed.
+6. OTP model and database migration
+The existing OTP functionality supports the REGISTER purpose.
+Add support for:
+PASSWORD_RESET
+Important:
+Preserve existing REGISTER functionality.
+Do not change the registration OTP expiry policy.
+Do not overwrite existing migration history.
+Do not enable Sequelize synchronization.
+Inspect the actual database column type and migration before modifying anything.
+Create a new migration to support the additional OTP purpose.
+Ensure the Sequelize model and database schema remain consistent.
+Make the migration safe for the existing PostgreSQL database.
+Provide a meaningful rollback implementation where technically supported.
+Do not delete existing OTP records as part of this migration.
+If the existing OTP model uses a PostgreSQL ENUM, handle the enum migration correctly. Do not assume that modifying the TypeScript model automatically changes the database.
+Use the existing OTP fields and indexing conventions wherever possible.
+Ensure registration and password-reset OTPs remain independent by purpose.
+7. Admin Seed
+Create an idempotent database seed for the default administrator account.
+The required administrator details are:
+Field
+Value
+Name
+Admin
+Email
+[admin@gmail.com](mailto:admin@gmail.com)
+Password
+Admin@123
+Role
+ADMIN
+Email verification
+Verified
+The admin seed must follow the existing Sequelize CLI and project migration/seed conventions.
+First inspect the existing seed configuration, User model, role enum, database configuration, and password hashing implementation.
+7.1 Seed configuration
+Do not hardcode the admin password in the TypeScript source file.
+Use environment variables:
+ADMIN_SEED_NAME=Admin ADMIN_SEED_EMAIL=admin@gmail.com ADMIN_SEED_PASSWORD=Admin@123
+These exact values should be used in my local .env file.
+Requirements:
+Keep .env excluded from Git.
+Do not put the actual password into .env.example.
+Add the variable names with safe placeholder values to .env.example.
+Validate that all required seed values are present before running the seed.
+Do not print the password or its hash in terminal logs.
+7.2 Idempotency rules
+The seed must check whether admin@gmail.com already exists in the users table before creating anything.
+Implement these exact behaviors:
+Case 1: Admin does not exist
+Create the user with name Admin.
+Use email admin@gmail.com.
+Hash Admin@123 using the same Argon2id hashing implementation used by registration.
+Set the role to ADMIN.
+Set email verification status to verified.
+Populate other required fields using the existing User model conventions.
+Do not create unnecessary OTP records.
+Do not create a login session.
+Case 2: Admin already exists and has ADMIN role
+Do not create another account.
+Do not update the existing password.
+Do not overwrite the existing name or email.
+Do not create another user or session.
+Exit successfully with a clear message that the administrator already exists.
+Case 3: [admin@gmail.com](mailto:admin@gmail.com) exists but does not have ADMIN role
+Do not create another account.
+Do not silently promote the existing account.
+Do not overwrite its password or other user data.
+Stop with a clear, actionable error explaining that the email is already assigned to a non-admin account and requires manual review.
+The seed must be safe to execute multiple times.
+Use the existing unique email constraint and handle possible concurrent execution safely.
+Do not use application registration APIs to create the admin. The seed must operate directly through the database/model layer using the proper password hashing service or a shared hashing utility.
+7.3 Seed execution
+Provide the exact command to execute the seed manually.
+Do not execute the seed automatically every time the NestJS application starts.
+Do not add admin creation logic to AuthService.register().
+Do not create an admin registration endpoint.
+Do not use a production application bootstrap hook to seed the administrator.
+The seed must be an explicit database setup operation.
+8. Validation and error messages
+Follow the existing Zod validation pipe and response conventions.
+Keep the validation rules consistent across registration, password change, and password reset.
+Use the existing shared email, name, and strong-password schemas wherever possible.
+Do not duplicate validation logic unnecessarily.
+Expected behavior:
+Scenario
+Expected status
+Get own profile successfully
+200
+Update own profile successfully
+200
+Invalid profile name
+400
+Attempt to update restricted profile fields
+400
+Change password successfully
+200
+Incorrect current password
+400 or 401
+Invalid new password
+400
+Forgot password request
+200
+Reset password successfully
+200
+Invalid or expired reset OTP
+400
+Missing authentication on protected user routes
+401
+Revoked session accessing protected route
+401
+Use consistent, user-friendly messages.
+Do not expose:
+Password hashes.
+OTP hashes.
+Raw OTP values in logs.
+Internal database errors.
+Stack traces.
+User enumeration information.
+Refresh tokens or access tokens in JSON.
+Use the existing project-wide exception handling conventions.
+9. Session invalidation and security
+Password changes and password resets must invalidate existing sessions.
+Inspect the existing UserSession model and refresh-token rotation implementation.
+Ensure that:
+Active sessions are revoked.
+Previously issued refresh tokens cannot be used.
+Previously issued access tokens are rejected by the existing JWT strategy because their sessions are revoked.
+No new session is created automatically.
+Password changes do not accidentally revoke unrelated users' sessions.
+The operation is atomic with the password update.
+Preserve the existing one-active-session-per-user rule.
+Do not weaken the existing JWT strategy or session validation.
+10. Module integration and circular dependency prevention
+Integrate the new functionality using the existing module structure.
+Possible logical structure:
+src/ users/ users.controller.ts users.service.ts users.module.ts dto/ schemas/ auth/ auth.controller.ts auth.service.ts auth.module.ts dto/ schemas/ email/ email.module.ts email.service.ts common/ ...
+Adapt this structure to the actual project.
+Requirements:
+Keep user profile operations in UsersService.
+Keep password recovery and authentication operations in the appropriate existing authentication service.
+Reuse EmailService.
+Reuse the existing JWT/session infrastructure.
+Reuse the current-user decorator and authentication guard.
+Avoid unnecessary imports between UsersModule and AuthModule.
+Avoid circular dependencies.
+Do not use forwardRef() merely to make the build pass.
+Do not create duplicate services or models.
+Ensure that the application can start and all modules are resolved correctly.
+11. Testing requirements
+Follow the existing project's testing conventions and the assessment's TDD expectations.
+Before implementing the business logic, identify the required test cases and use the existing test structure.
+Do not create unnecessary new test files if the existing test organization can accommodate the tests. If a new test file is genuinely required for meaningful coverage, explain why before creating it.
+Cover the following behavior through meaningful tests:
+User profile
+Authenticated user can retrieve their own profile.
+Sensitive fields are not returned.
+User can update their name.
+Empty or invalid name is rejected.
+User cannot update their role or email through the profile endpoint.
+User cannot retrieve another user's profile by manipulating request data.
+Change password
+Correct current password allows password change.
+Incorrect current password is rejected.
+Weak new password is rejected.
+New password is properly hashed.
+Old password stops working.
+Active sessions are revoked.
+Unauthenticated requests are rejected.
+Forgot password
+Eligible user receives a password-reset OTP.
+Unknown email receives the same generic response.
+Unverified user receives the same generic response.
+OTP is stored as a hash.
+PASSWORD_RESET OTP does not consume or overwrite REGISTER OTP.
+Email delivery failure is handled safely.
+Reset password
+Correct OTP allows password reset.
+Incorrect OTP is rejected.
+Expired OTP is rejected.
+Consumed OTP cannot be reused.
+REGISTER OTP cannot be used for password reset.
+New password is properly hashed.
+Existing sessions are revoked.
+New password works for login.
+Admin seed
+Creates the administrator when the email does not exist.
+Stores a hashed password, not plain text.
+Sets ADMIN role and verified email status.
+Does not create a duplicate when the admin already exists.
+Does not overwrite an existing administrator's data.
+Does not promote an existing USER account.
+Can be executed repeatedly without creating duplicates.
+Do not claim that a test passed unless it was actually executed.
+12. Build and verification
+After implementation:
+Run the new database migration against the configured local PostgreSQL database.
+Verify that the database schema matches the Sequelize models.
+Run the seed manually and verify the administrator account.
+Run the seed a second time and verify that no duplicate is created.
+Run the production build.
+Run the existing test suite.
+Verify that the application starts successfully.
+Verify that the existing registration, OTP, login, refresh, logout, JWT guard, and role guard functionality still works.
+Check for circular dependencies.
+Search for any usage of any, as any, and TypeScript bypasses introduced by this implementation.
+Verify that TypeScript source imports follow the requested .ts extension convention and work in the compiled application.
+Do not perform any Git operations.
+Do not create commits, switch branches, or push code. I will inspect and commit the work myself.
+Do not make unrelated changes to the frontend, event management, or booking functionality.
+13. Final API testing guide
+At the end, provide a complete manual Postman guide for all Step 04 endpoints.
+Include:
+User APIs
+GET /api/users/me
+PATCH /api/users/me
+PATCH /api/users/me/password
+Password recovery APIs
+POST /api/auth/forgot-password
+POST /api/auth/reset-password
+For every endpoint provide:
+HTTP method.
+Exact URL using the actual configured port and API prefix.
+Required headers.
+Exact example JSON request body, if applicable.
+Whether authentication is required.
+Whether cookies are required.
+Expected successful status.
+Example success response.
+Important validation and failure responses.
+For the forgot-password flow, explain how to obtain the OTP from the development email account or configured email inbox without exposing OTPs in application logs.
+Also provide a practical sequence to test:
+Log in with a verified normal user.
+Retrieve the profile.
+Update the profile name.
+Change the password.
+Verify that the previous session is invalidated.
+Log in again with the new password.
+Request a password-reset OTP.
+Reset the password.
+Verify that the previous password no longer works.
+Log in with the reset password.
+Verify that the admin account can log in.
+Verify that the admin account has ADMIN authorization.
+Verify that a normal USER cannot access an ADMIN-only endpoint.
+Clearly distinguish HTTP 401 Unauthorized from HTTP 403 Forbidden.
+Admin seed testing
+Provide:
+Exact .env variables required.
+Exact seed execution command.
+Expected terminal output when the admin is created.
+Expected terminal output when the admin already exists.
+Expected behavior when the email exists as a non-admin user.
+A safe database query or pgAdmin procedure to verify the created administrator without displaying the password hash.
+Do not invent commands. Inspect the actual package scripts and Sequelize CLI configuration and provide commands that work with this project.
+14. Final implementation report
+After completing the entire task, provide:
+Files created.
+Files modified.
+Database migration details.
+New OTP purpose and how it works.
+User profile implementation details.
+Password change flow.
+Password reset flow.
+Admin seed implementation and idempotency behavior.
+Session invalidation behavior.
+Validation rules and important error messages.
+Circular dependency verification.
+TypeScript any verification.
+.ts import verification.
+Build results.
+Test results.
+Migration and seed execution results.
+Any remaining limitations.
+Do not stop after creating DTOs, schemas, controllers, or services. Complete the integration and verify the actual flows.
+Final instruction: Implement Step 04 completely, consistently, and securely. Preserve all completed Step 03 functionality. Do not introduce circular dependencies, do not use any, do not create temporary patches, and do not perform Git operations. I will review and commit the implementation myself.
+
+
+what happens if user entred mail in Forgot password and by mistake user didn't entered the OTP, then what to do again and at login time what conditiosn are checked just tell me in short all my these two questions.
+
+now we have to start making the Events part so we have to discuss first that what is the partt of Admin in that and what is of only User and what is of both.
+1. what will be the tales conatins fields?
+2. what will be the schema?
+3. which role have which permissions?
+4. make some categories fixed so at frontend time it will be easy to just list down the dropdown.
+5. According to pdf what we have to make for Events part we have to discuss it as soons as possible and we are not making right now RGR cycle.
+6. and how can we make Event code such way unique so that admin can find it easily.
+7. What is unique event code system here first of all we have to understand it. AT which place we want it with proper example.
+8. explain all tis thing properly and deeply then we will start working on it.
+
+
+DTO of event code should like this way EVT-start date with year-001. 
+and one more thign Admin won't create by himself the event code it is should be from backend logic.
+after this I have question if we don't make any soft delete then also we have to show the upcoming events to users and admin because the already gone events have no work then how you will fetch the latest ones form db?
+
+we have to make hard delete of event if the admin deleted the event.
+based on this what will be our schema and db design?
+
+ok based on discussion and conclusion on Event part make a plan properly what tables will come which files to make what logic we are going to apply why better it is, what are the fields will come in the Table, what comes in Admin part what comes in User part and what comes in both of them. what dto will come, what enums are there, we also don't have to make circular dependencies and use of any anywhere. so make a proper plan on this right later I will tell you what to do.
+
+
+listen we will not overwrite the seat_available like from 100 to 50 not like that yes seat can be added but not overwrite it if you see the pdf you will get the idea that Admin can add seats not overwrite them or decrement.
+
+make start date and end date with time and the admin can set the date with proper timigns of event.
+
+Keep event_code immutable after creation. Changing event dates must not change an existing code. as we have in Business rules for Unique event codes maintain that thing and yes make the logic like that if Admin is creating events for today's date then for that the last part like 001 from EVT-YYYYMMDD-001 is starts everytime with 001 at every new date till the increment goes on but on every new date starts the last code with 001 and later increment as the event made.
+
+And use global unique index as we want the event code completely different here the pdf is not saying that we have to remain the active event's code different or such like so make it global unique
+
+still I am provding you a proper plan to implement after this changes in our plan tell me the new plan asap.
+
+# Implement Step 05 – Event Management Module
+
+Implement the Events Module in the existing Kata Event Booking System project.
+
+**Important: Direct implementation only.** Do not follow a Red-Green-Refactor (RGR) cycle. Implement the complete functionality first, then run the build and tests and fix any issues.
+
+## 1. First inspect the existing project
+
+Before making changes:
+
+- Inspect the existing backend folder structure.
+- Review the existing AuthModule, User model, database configuration, Sequelize setup, migration conventions, Zod schemas, DTOs, validation pipe, guards, decorators, exception handling and test patterns.
+- Follow the existing project architecture and coding conventions.
+- Reuse existing utilities and patterns wherever appropriate.
+- Do not recreate functionality that already exists.
+- Do not modify unrelated modules or existing authentication logic.
+
+The existing project uses NestJS, TypeScript, PostgreSQL, Sequelize, Sequelize-TypeScript, Zod and Vitest.
+
+## 2. Database – Events table
+
+Create the migration:
+
+`backend/migrations/<timestamp>-create-events-table.cjs`
+
+Create the model:
+
+`backend/src/database/models/event.model.ts`
+
+Use the following schema:
+
+| Column          | PostgreSQL type | Constraints                 |
+| --------------- | --------------- | --------------------------- |
+| id              | UUID            | Primary key, UUIDV4 default |
+| event_code      | VARCHAR(30)     | NOT NULL, globally UNIQUE   |
+| name            | VARCHAR(150)    | NOT NULL                    |
+| venue           | VARCHAR(200)    | NOT NULL                    |
+| category        | ENUM            | NOT NULL                    |
+| start_date_time | TIMESTAMPTZ     | NOT NULL                    |
+| end_date_time   | TIMESTAMPTZ     | NOT NULL                    |
+| ticket_price    | NUMERIC(10,2)   | NOT NULL, CHECK >= 0        |
+| seats_available | INTEGER         | NOT NULL, CHECK >= 0        |
+| created_at      | TIMESTAMPTZ     | NOT NULL                    |
+| updated_at      | TIMESTAMPTZ     | NOT NULL                    |
+| deleted_at      | TIMESTAMPTZ     | NULL                        |
+
+Database constraints:
+
+- `event_code` must have a global unique index named `events_event_code_unique_idx`.
+- Do not use a partial unique index.
+- `end_date_time` must be later than `start_date_time`.
+- `ticket_price` must be >= 0.
+- `seats_available` must be >= 0.
+- Add B-tree indexes on `start_date_time`, `category` and `ticket_price`.
+- Configure Sequelize paranoid soft deletion.
+- Use `underscored: true` consistently with the existing project.
+
+Do not add a `total_seats` column. Our requirement is to maintain the currently available seat count.
+
+## 3. Event category
+
+Define and export this enum from the Event model:
+
+```ts
+export enum EventCategory {
+  CONCERT = 'CONCERT',
+  CONFERENCE = 'CONFERENCE',
+  SPORTS = 'SPORTS',
+  THEATRE = 'THEATRE',
+  WORKSHOP = 'WORKSHOP',
+  FESTIVAL = 'FESTIVAL',
+  OTHER = 'OTHER',
+}
+```
+
+Reuse this enum in Zod schemas and other backend code. Avoid duplicating category definitions.
+
+## 4. Event code generation
+
+Every event must receive an automatically generated event code in this format:
+
+`EVT-YYYYMMDD-001`
+
+Examples:
+
+- `EVT-20261213-001`
+- `EVT-20261213-002`
+- `EVT-20261213-003`
+- `EVT-20261214-001`
+
+Rules:
+
+1. Extract the date from the event's `start_date_time` in UTC.
+2. Every new UTC calendar date starts its sequence at `001`.
+3. Subsequent events on the same UTC date increment the sequence.
+4. Include soft-deleted events when checking existing codes.
+5. Event codes are immutable after creation.
+6. Updating an event's start date or end date must never change its existing event code.
+7. Event codes must never be reused, including after soft deletion.
+
+**Concurrency requirement:**
+
+Generate event codes safely when multiple Admin requests create events simultaneously.
+
+Use a PostgreSQL transaction-level advisory lock keyed by the event's UTC calendar date before finding the next available sequence number.
+
+Within the same transaction:
+
+- Acquire the date-specific advisory lock.
+- Find the highest existing sequence for the corresponding `EVT-YYYYMMDD-` prefix, including soft-deleted events.
+- Generate the next sequence, padded to at least three digits.
+- Create the event.
+- Commit the transaction.
+
+Use `paranoid: false` when checking existing events.
+
+Do not rely on an ordinary SELECT followed by incrementing the result without locking. That can generate duplicate codes under concurrent requests.
+
+The global unique index remains the final database-level protection.
+
+Avoid unnecessary retry loops. If an unexpected unique constraint violation occurs, handle it using the project's standard exception-handling approach.
+
+## 5. Event DTOs and Zod validation
+
+Create these schemas and DTOs:
+
+- `backend/src/events/schemas/create-event.schema.ts`
+- `backend/src/events/schemas/update-event.schema.ts`
+- `backend/src/events/schemas/add-seats.schema.ts`
+- `backend/src/events/schemas/search-events.schema.ts`
+- Matching DTO files under `backend/src/events/dto/`
+
+Use `z.strictObject` and follow the existing Zod validation conventions.
+
+### CreateEventDto
+
+Fields:
+
+- `name`: trimmed string, 1–150 characters.
+- `venue`: trimmed string, 1–200 characters.
+- `category`: valid EventCategory.
+- `start_date_time`: valid ISO datetime, strictly in the future.
+- `end_date_time`: valid ISO datetime, strictly later than start_date_time.
+- `ticket_price`: number >= 0.
+- `seats_available`: integer >= 1.
+
+Do not accept `event_code` from the request. The backend generates it.
+
+### UpdateEventDto
+
+Allow partial updates of:
+
+- name
+- venue
+- category
+- start_date_time
+- end_date_time
+- ticket_price
+
+Require at least one field.
+
+Do not accept:
+
+- event_code
+- seats_available
+- id
+- deleted_at
+- created_at
+- updated_at
+
+Service validation must use the effective values of both dates:
+
+- Effective end date/time must be later than effective start date/time.
+- The effective start date/time must remain in the future.
+- Validate the complete resulting event, not just the individual fields supplied in the request.
+
+An update must not regenerate the event code.
+
+### AddSeatsDto
+
+Request:
+
+```json
+{
+  "seats": 50
+}
+```
+
+Validation:
+
+- Integer only.
+- Minimum 1.
+- Reject unexpected properties.
+
+The service must atomically increment `seats_available`. Never overwrite its existing value.
+
+### SearchEventsQueryDto
+
+Optional filters:
+
+- event_code
+- name
+- venue
+- category
+- startDate
+- endDate
+- minPrice
+- maxPrice
+- page (default 1)
+- limit (default 12, maximum 50)
+
+Validation:
+
+- Validate date inputs properly.
+- `endDate` must not be earlier than `startDate`.
+- Prices must be valid non-negative numbers.
+- `maxPrice` must not be lower than `minPrice`.
+- Page and limit must be positive integers.
+- Convert query-string numeric values safely before validation.
+
+## 6. Seat-management rules
+
+The seat count must follow these rules:
+
+Example:
+
+- Event created with 100 seats → 100 available.
+- Admin adds 50 seats → 150 available.
+- User books 5 seats → 145 available.
+- User cancels 2 seats → 147 available.
+- Admin adds 20 seats → 167 available.
+
+For this implementation:
+
+- Admin can only increase available seats through Add Seats.
+- Admin cannot overwrite or decrease available seats.
+- The Update Event API must never modify seats.
+- The Add Seats operation must use an atomic database increment.
+- Prevent integer overflow and reject values that exceed the supported database integer range.
+
+Booking and booking cancellation will be implemented in Step 06. Do not implement them now.
+
+## 7. Upcoming events and search
+
+Both `GET /api/events` and `GET /api/events/search` must:
+
+- Exclude soft-deleted events.
+- Return only events whose `start_date_time` is greater than the current database time.
+- Sort by `start_date_time ASC`.
+- Support pagination.
+- Use Sequelize database queries rather than fetching all events and filtering them in JavaScript.
+
+Use `findAndCountAll` or the project's equivalent pagination pattern.
+
+Search should support:
+
+- Event code.
+- Partial event name using case-insensitive matching.
+- Partial venue matching.
+- Category.
+- Start date range.
+- End date range.
+- Minimum ticket price.
+- Maximum ticket price.
+
+Use the appropriate Sequelize operators and combine filters cleanly.
+
+Do not write unnecessary JavaScript loops to filter, sort or paginate results.
+
+## 8. Update event
+
+Admin can update:
+
+- Name.
+- Venue.
+- Category.
+- Start date/time.
+- End date/time.
+- Ticket price.
+
+Rules:
+
+- Event code is immutable.
+- Available seats cannot be changed through this endpoint.
+- Validate the complete resulting date/time combination.
+- Do not allow updates to soft-deleted events.
+- Return a clear 404 when the event does not exist or is unavailable for modification.
+
+## 9. Soft deletion
+
+Implement:
+
+`DELETE /api/events/:id`
+
+Rules:
+
+- Admin only.
+- Use Sequelize paranoid soft deletion.
+- Set `deleted_at`.
+- Do not physically remove the database row.
+- Do not allow already deleted events to be deleted again.
+- Do not allow soft-deleted events to appear in normal event listing, search, update or add-seats operations.
+- Preserve event codes permanently.
+
+**Future Booking Module integration:**
+
+When the Booking Module is implemented in Step 06, deleting an event must also cancel every confirmed booking belonging to that event and record the event-cancellation reason.
+
+That future operation must be transactional with the event soft deletion.
+
+Do not create a dependency on a nonexistent BookingModule or Booking model now. Keep the Events Module independent.
+
+## 10. Role permissions and endpoints
+
+Create these endpoints:
+
+| Method | Endpoint                    | Permission   |
+| ------ | --------------------------- | ------------ |
+| POST   | `/api/events`               | ADMIN        |
+| GET    | `/api/events`               | USER + ADMIN |
+| GET    | `/api/events/search`        | USER + ADMIN |
+| PUT    | `/api/events/:id`           | ADMIN        |
+| DELETE | `/api/events/:id`           | ADMIN        |
+| POST   | `/api/events/:id/add-seats` | ADMIN        |
+
+Use existing:
+
+- JwtAuthGuard
+- RolesGuard
+- `@Roles(UserRole.ADMIN)`
+- ParseUUIDPipe
+
+Follow the existing authentication and authorization conventions.
+
+Do not duplicate authentication or role-checking logic.
+
+## 11. Module structure
+
+Create:
+
+```text
+backend/src/events/
+├── constants/
+│   └── events.messages.ts
+├── dto/
+│   ├── create-event.dto.ts
+│   ├── update-event.dto.ts
+│   ├── add-seats.dto.ts
+│   └── search-events.dto.ts
+├── schemas/
+│   ├── create-event.schema.ts
+│   ├── update-event.schema.ts
+│   ├── add-seats.schema.ts
+│   └── search-events.schema.ts
+├── events.controller.ts
+├── events.service.ts
+├── events.module.ts
+└── events.service.spec.ts
+```
+
+Register the Event model through the existing Sequelize integration and import EventsModule into `app.module.ts`.
+
+## 12. Architecture and code quality – strict requirements
+
+These requirements are mandatory:
+
+**No circular dependencies**
+
+- Keep module dependencies one-directional.
+- EventsModule must not depend on AuthModule if it only needs existing exported guards and decorators.
+- Reuse existing authentication infrastructure without creating unnecessary module imports.
+- Do not introduce circular imports between services, modules or models.
+- Avoid `forwardRef()` completely.
+- If a potential circular dependency appears, redesign the dependency structure using proper module boundaries, shared providers or independent services.
+- Do not use `forwardRef()` as a workaround.
+
+**No `any`**
+
+- Do not use `any` anywhere in newly created or modified code.
+- Use proper interfaces, types, generics, Sequelize model types and typed return values.
+- Do not silence TypeScript errors with unsafe casts or `@ts-ignore`.
+
+**No patchwork implementation**
+
+- Do not use deeply nested if/else statements.
+- Avoid unnecessary loops and repeated database calls.
+- Avoid duplicate validation in multiple layers when a shared validation function can be used properly.
+- Use early returns and clear guard clauses where appropriate.
+- Keep controller logic thin.
+- Put business logic in the service layer.
+- Keep database operations transactional where consistency requires it.
+- Use clear, meaningful constants and error messages.
+- Do not create unnecessary abstractions or over-engineer simple operations.
+
+**Existing project conventions**
+
+- Use `.ts` extensions in TypeScript source imports, consistent with the existing ESM configuration.
+- Reuse existing error handling and response formats.
+- Do not modify Sequelize synchronization settings.
+- Use migrations for database changes.
+- Do not modify existing migration history.
+- Do not add unrelated packages unless genuinely necessary.
+
+## 13. Testing and verification
+
+Do not follow RGR. Implement first, then test.
+
+Create or update:
+
+`backend/src/events/events.service.spec.ts`
+
+Cover:
+
+- Event creation.
+- Automatic event code generation.
+- Daily sequence reset.
+- Sequential code increment.
+- Concurrent event-code generation.
+- Global uniqueness including soft-deleted events.
+- Event code immutability after date updates.
+- Invalid start/end date combinations.
+- Invalid ticket prices and seat counts.
+- Event update.
+- Updating nonexistent or deleted events.
+- Adding seats.
+- Ensuring Add Seats increments rather than overwrites.
+- Ensuring Update Event cannot modify seats.
+- Soft deletion.
+- Repeated deletion behaviour.
+- Excluding deleted and past events from listings.
+- Search filters.
+- Pagination.
+
+Use the existing Vitest and mocking conventions. Do not break existing authentication tests.
+
+After implementation:
+
+1. Run the backend build/type check.
+2. Run the complete existing test suite.
+3. Run the new Events Module tests.
+4. Fix all errors introduced by the implementation.
+5. Check for circular dependencies and any usage.
+6. Summarize the files created and modified.
+7. Explain the migration that must be executed.
+8. Provide the exact commands to run the migration and start the backend.
+9. Provide Postman test examples for every endpoint, including success and failure cases.
+
+Do not commit, push or perform Git operations.
+
+## 14. Scope restrictions
+
+Implement only Step 05 – Event Management.
+
+Do not implement:
+
+- Booking APIs.
+- Booking model or migration.
+- Payment functionality.
+- Refund functionality.
+- Email notifications for event cancellation.
+- Frontend React pages.
+- Unrelated authentication changes.
+- Git operations.
+
+Keep the implementation compatible with the existing authentication system and ready for Booking Module integration in Step 06.
+
+**Final instruction:** Inspect the project first, then implement the complete Events Module following these requirements. Do not stop after creating boilerplate or ask for approval between files. Complete the implementation and verification before reporting back.
+
+and yes show the events that are nearby to end date like this way and if dates are over then even on req by filtering don't show events.
+
+does the Get api call for events show the Am and PM?answer in short
+
+if a user tries to book all seats when we implement booking part then also seat_available should remain 1?
+
+
+# Implement Step 06 – Booking Management Module
+
+We are implementing Step 06 of the Event Ticket Booking System assessment.
+
+## 1. First inspect the existing project
+
+Before making any changes, inspect the existing backend structure and understand:
+
+- Existing NestJS module architecture.
+- User, Event, and UserSession models.
+- Sequelize configuration and database connection.
+- Existing migrations and naming conventions.
+- Existing authentication guards, role guards, decorators, and current-user handling.
+- Existing Zod validation schemas, DTOs, validation pipe, error handling, and response format.
+- Existing EventService and EventsModule implementation.
+- Existing testing setup using Vitest.
+- TypeScript ESM configuration and import aliases.
+
+Reuse existing implementations wherever appropriate. Do not recreate functionality that already exists.
+
+Do not modify completed Authentication, User Management, or Event Management functionality unnecessarily.
+
+## 2. Booking APIs to implement
+
+Implement these endpoints:
+
+| Method | Endpoint | Access | Purpose |
+|---|---|---|---|
+| POST | `/api/events/:id/book` | USER, ADMIN | Book tickets |
+| GET | `/api/bookings/me` | USER, ADMIN | View logged-in user's bookings |
+| POST | `/api/bookings/:id/cancel` | USER, ADMIN | Cancel own booking |
+
+All endpoints must require authentication.
+
+Use the existing authentication and authorization implementation. Do not create another authentication system.
+
+## 3. Booking database model
+
+Create a Booking Sequelize model with the following fields:
+
+| Field | Database type | Constraints |
+|---|---|---|
+| id | UUID | Primary key, UUIDV4 |
+| user_id | UUID | Foreign key to users.id, NOT NULL |
+| event_id | UUID | Foreign key to events.id, NOT NULL |
+| tickets | INTEGER | NOT NULL, minimum 1 |
+| total_price | DECIMAL(10,2) | NOT NULL, minimum 0 |
+| status | ENUM | CONFIRMED or CANCELLED |
+| booked_at | TIMESTAMPTZ | NOT NULL |
+| cancelled_at | TIMESTAMPTZ | Nullable |
+
+Use appropriate Sequelize associations between Booking, User, and Event.
+
+Database requirements:
+
+- Create a new Sequelize migration.
+- Do not edit previously executed migrations.
+- Do not use Sequelize synchronize.
+- Add foreign key constraints.
+- Add useful indexes for user_id, event_id, status, and booked_at.
+- Use appropriate database constraints wherever applicable.
+- Preserve booking history. Do not hard-delete booking records.
+
+The total_price must be stored when the booking is created. It must not change if an Admin updates the event's ticket price later.
+
+## 4. Booking request validation
+
+Create the required Zod schemas and DTOs.
+
+Booking request:
+
+`POST /api/events/:id/book`
+
+Request body:
+
+```json
+{
+  "tickets": 2
+}
+```
+
+Validation:
+
+- tickets must be an integer.
+- Minimum value must be 1.
+- Reject zero, negative values, decimal values, strings, and invalid input.
+- Reject unexpected request properties using the existing strict validation approach.
+
+Use the existing Zod validation conventions and error response structure.
+
+Do not introduce another validation library.
+
+## 5. Book tickets business logic
+
+Implement booking creation in the service layer.
+
+Required flow:
+
+1. Validate the event UUID.
+2. Find the event.
+3. Reject nonexistent or soft-deleted events.
+4. Reject events that have already started.
+5. Validate the requested ticket count.
+6. Check whether sufficient seats are available.
+7. Calculate total price using the current event ticket price.
+8. Create a CONFIRMED booking.
+9. Decrease the event's available seats.
+10. Return an appropriate success response.
+
+### Critical database concurrency requirement
+
+Prevent overselling when multiple users try to book the remaining seats simultaneously.
+
+Use a Sequelize transaction and PostgreSQL row-level locking on the event record (`SELECT FOR UPDATE`).
+
+Inside the same transaction:
+
+- Lock the event row.
+- Verify that the event is active and has not started.
+- Check the current available seats.
+- Calculate the booking total.
+- Create the booking.
+- Decrease available seats.
+
+Booking creation and seat reduction must either both succeed or both roll back.
+
+Do not perform the availability check outside the transaction.
+
+Do not use an unsafe read-then-update approach without locking.
+
+If the booking fails, available seats must remain unchanged.
+
+## 6. My Bookings API
+
+Implement:
+
+`GET /api/bookings/me`
+
+Requirements:
+
+- Fetch bookings belonging only to the authenticated user.
+- Never accept user_id from the request to determine whose bookings to fetch.
+- Include relevant event information.
+- Return booking ID, event details, ticket count, total price, booking date, status, and cancellation date where applicable.
+- Use database-side pagination.
+- Support page and limit query parameters.
+- Apply sensible defaults and a maximum page size.
+- Use Sequelize queries instead of fetching all records and filtering them in JavaScript.
+- Return a consistent response structure.
+
+Include deleted event details in historical booking records where necessary. A deleted event must not make its booking history disappear.
+
+## 7. Cancel Booking API
+
+Implement:
+
+`POST /api/bookings/:id/cancel`
+
+Requirements:
+
+1. Find the booking.
+2. Verify that it belongs to the authenticated user.
+3. Reject nonexistent bookings.
+4. Reject bookings belonging to another user.
+5. Reject bookings that are already cancelled.
+6. Check that the event has not started.
+7. Change booking status to CANCELLED.
+8. Set cancelled_at.
+9. Restore the corresponding number of tickets to event.seats_available.
+
+Use a Sequelize transaction and appropriate row-level locking to prevent concurrent cancellation problems.
+
+The booking status update and seat restoration must succeed or fail together.
+
+A booking cannot be cancelled twice.
+
+Only the booking owner can cancel it.
+
+Cancellation is allowed only before the event starts.
+
+Do not delete booking records.
+
+## 8. Event deletion integration
+
+The existing Event Management module already implements soft deletion.
+
+Integrate Booking Management with event deletion.
+
+When an Admin deletes an event:
+
+- The event must remain soft-deleted.
+- All CONFIRMED bookings for that event must become CANCELLED.
+- Set cancellation timestamps.
+- Preserve booking history.
+- Restore seats consistently according to the existing booking rules.
+- The event deletion and cancellation of its confirmed bookings must happen atomically.
+
+Ensure that:
+
+- A deleted event cannot receive new bookings.
+- Existing cancelled bookings are not processed again.
+- No booking records are deleted.
+
+IMPORTANT ARCHITECTURE REQUIREMENT:
+
+Avoid circular module dependencies.
+
+Prefer a one-directional module dependency. For example, EventsModule may use an exported booking lifecycle service from BookingModule, while BookingModule must not import EventsModule.
+
+BookingModule can register and use the existing Event model directly through SequelizeModule.forFeature([Booking, Event]) without importing EventsModule.
+
+Do not use `forwardRef()`.
+
+If the existing architecture requires a different approach, inspect it and choose the simplest clean solution that preserves one-directional dependencies.
+
+Do not introduce unnecessary abstraction layers or duplicate event business logic.
+
+## 9. Required files
+
+Follow the existing project structure and naming conventions.
+
+Expected new files:
+
+```text
+backend/
+├── migrations/
+│   └── <timestamp>-create-bookings-table.cjs
+│
+└── src/
+    ├── database/
+    │   └── models/
+    │       └── booking.model.ts
+    │
+    └── bookings/
+        ├── constants/
+        │   └── bookings.messages.ts
+        │
+        ├── schemas/
+        │   ├── create-booking.schema.ts
+        │   └── cancel-booking.schema.ts
+        │
+        ├── dto/
+        │   ├── create-booking.dto.ts
+        │   └── cancel-booking.dto.ts
+        │
+        ├── bookings.service.ts
+        ├── bookings.controller.ts
+        ├── bookings.module.ts
+        └── bookings.service.spec.ts
+```
+
+Modify only the necessary existing files, such as:
+
+- `app.module.ts`
+- `events.module.ts`
+- `events.service.ts`
+- Existing Event-related tests if required for deletion integration.
+
+Do not create duplicate modules, models, services, or validation utilities.
+
+## 10. Strict coding requirements
+
+These requirements are mandatory.
+
+### Circular dependencies
+
+- Absolutely no circular module dependencies.
+- Do not use `forwardRef()`.
+- Do not introduce circular service imports.
+- Keep module dependencies one-directional.
+- Reuse existing shared providers where appropriate.
+
+### TypeScript
+
+- Do not use `any` anywhere in new or modified code.
+- Do not use `@ts-ignore`.
+- Avoid unsafe type assertions and unnecessary type casting.
+- Use proper TypeScript interfaces, types, generics, and Sequelize model typings.
+- Use `.ts` extensions for TypeScript source imports, matching the existing ESM configuration.
+- Maintain strict typing.
+
+### Clean implementation
+
+Avoid patchwork code and unnecessary complexity.
+
+Specifically:
+
+- Avoid unnecessary loops while applying business logic.
+- Do not fetch collections and loop through them when a single database query or bulk operation is appropriate.
+- Avoid nested if/else structures.
+- Prefer early returns and clear validation conditions.
+- Avoid repeated database queries for information already available.
+- Avoid duplicated validation or business logic.
+- Avoid unnecessary helper functions and abstractions.
+- Avoid unnecessary service-to-service dependencies.
+- Do not add code solely to work around an architectural issue.
+- Do not introduce redundant checks already guaranteed by database constraints.
+- Keep controllers thin and business logic inside services.
+- Use transactions only where consistency requires them.
+- Keep the implementation readable, maintainable, and easy to explain.
+
+Do not sacrifice correctness or transaction safety just to reduce the number of queries or lines of code.
+
+### Existing project conventions
+
+- Reuse existing authentication guards and decorators.
+- Reuse existing Zod validation patterns.
+- Reuse existing exception and response conventions.
+- Keep Sequelize synchronize disabled.
+- Use migrations for database changes.
+- Do not modify unrelated authentication, user, or event functionality.
+- Do not install additional packages unless absolutely necessary.
+
+## 11. Testing requirements
+
+Implement meaningful unit tests for BookingService using the existing Vitest setup.
+
+Cover at least:
+
+### Booking creation
+
+- Successful booking.
+- Booking nonexistent event.
+- Booking deleted event.
+- Booking already-started event.
+- Booking with insufficient seats.
+- Invalid ticket count.
+- Correct total price calculation.
+- Available seats decrease correctly.
+- Transaction rollback when booking creation fails.
+- Concurrent booking attempts do not oversell seats.
+
+### My bookings
+
+- User receives only their own bookings.
+- Correct event information is included.
+- Pagination works correctly.
+- Empty booking history returns a valid response.
+
+### Cancellation
+
+- Successful cancellation.
+- Booking not found.
+- Booking belongs to another user.
+- Already-cancelled booking.
+- Event already started.
+- Seats restored correctly.
+- Transaction rollback when cancellation fails.
+- Concurrent cancellation does not restore seats twice.
+
+### Event deletion integration
+
+- Confirmed bookings are cancelled.
+- Previously cancelled bookings remain unchanged.
+- Booking history remains available.
+- Event deletion and booking cancellation roll back together if an operation fails.
+
+Use the existing testing conventions. Do not add unnecessary test files or duplicate test coverage.
+
+## 12. Implementation and verification approach
+
+We are currently following direct implementation followed by testing. Do not force a Red-Green-Refactor workflow for this step.
+
+Work in this order:
+
+1. Inspect the existing architecture.
+2. Explain the proposed Booking module architecture briefly, especially how circular dependencies will be avoided.
+3. Implement the migration and Booking model.
+4. Implement schemas and DTOs.
+5. Implement booking creation.
+6. Implement My Bookings.
+7. Implement cancellation.
+8. Integrate event deletion safely.
+9. Add meaningful unit tests.
+10. Run TypeScript build.
+11. Run the complete existing test suite.
+12. Fix actual errors properly rather than applying temporary workarounds.
+
+Do not stop after creating only the database model or basic endpoint skeletons. Complete the implementation.
+
+## 13. Final response required
+
+After implementation, provide:
+
+1. Summary of what was implemented.
+2. List of created and modified files.
+3. Database migration command.
+4. How to execute the migration and verify the bookings table.
+5. Build and test commands with their results.
+6. API endpoints with Postman request examples.
+7. Expected success and error responses.
+8. Any remaining limitations or decisions requiring my approval.
+
+Do not perform any Git operations.
+
+Do not commit, push, merge, or create branches. I will handle Git manually.
+
+Implement only Step 06 Booking Management. Do not start frontend development or unrelated features.
+
+so what about this feature in real life scenario like book my show what is in cancellation like users have to cancel every seat at single time?
+
+we don't have to make for test related part right now but my concern is only this that how much time will it take and no chaos it will going to make in my exisiting codebase. and what about CORS also how much time it will take and how we make the connection between frontend and backend?
+
+ok now make README.md accordingly what asked in the pdf and I already done the part of db migration till now so mention it correctly first ask me right now do you have any questions for this README.md file and I ran the npm run start:dev. I don't know that you ran build and other scripts but I personally ran nom run start:dev so mention for that part accordingly. only mention the true things what is in our porject exaclty that with proper detail of our project till the backend we made properly mention everything structure wise with every api we made what packges we installed and used for what purpose and where. instead of all this instructions do you have any questions ask me right now and made the file fast
+
+Implement the frontend API communication setup for my Event Ticket Booking System.
+
+Project structure:
+- Monorepo with separate `backend` and `frontend` folders.
+- Frontend uses React + TypeScript.
+- Backend uses NestJS + TypeScript.
+- Axios is already installed in the frontend.
+- Backend authentication uses HttpOnly access and refresh cookies.
+- Backend API prefix is `/api`.
+- Backend CORS and rate limiting have already been configured.
+
+First inspect the existing frontend and backend configuration. Reuse existing files and patterns wherever possible.
+
+Requirements:
+
+1. Create a centralized Axios API client inside `src/services/`.
+2. Use an environment variable named `VITE_API_BASE_URL` for the backend URL.
+3. Configure `withCredentials: true` so browser requests include HttpOnly cookies.
+4. Set the appropriate JSON content type.
+5. Add centralized response error handling without hiding useful backend error messages.
+6. Handle network errors and unexpected server errors safely.
+7. Do not manually read, store, or access JWT tokens from JavaScript or localStorage.
+8. Do not create separate Axios instances for individual features.
+9. Do not implement API endpoints or authentication functionality yet.
+10. Do not modify backend business logic, database models, or existing authentication implementation.
+11. Do not install additional packages.
+12. Do not use `any`, unnecessary abstractions, or unsafe type assertions.
+13. Preserve the existing folder structure and naming conventions.
+
+Environment configuration:
+- Create or update the frontend `.env.example` with a placeholder for `VITE_API_BASE_URL`.
+- Use the local backend URL and `/api` prefix in the actual local `.env` configuration.
+- Ensure `.env` remains excluded from Git.
+
+CORS:
+- Verify that the frontend origin is allowed by the existing backend CORS configuration.
+- Verify credentials are enabled.
+- Do not overwrite existing CORS settings blindly.
+- Report any mismatch instead of making unrelated changes.
+
+Finally:
+- Show me all created or modified files.
+- Explain the Axios configuration briefly.
+- Verify TypeScript compilation and frontend build.
+- Do not perform Git operations.
+
+one more thing I want to say that if user or admin whoever is there if not logged in with proper verification don't have access to open any other page and user must not be able to see the features that Admin has User must have to see the permitted features only. and start making for Step 02 and do asap as we have less time till 7 oclock today. 
+
+on one mail id the otp is not coming else it is properly coming.
+and don't mention like Unverified Account make it better and you are making second visible at two place one at resend code button and another at on same box show only at one side the upper part where you are showing. And use components folders for reusable components making. otherwise everything is perfect I liked the design too.
+
+
+# Task: Implement Complete User Dashboard, Booking & Profile Frontend
+
+Implement the complete user-facing functionality for the Event Ticket Booking System in one cohesive implementation.
+
+This task includes:
+
+1. Utility helpers
+2. Events Dashboard
+3. Book Tickets Modal
+4. My Bookings Page
+5. User Profile Page
+
+The objective is to deliver a polished, production-quality frontend with complete backend API integration, reusable components, clean architecture, proper validation, and responsive UI.
+
+## 1. Mandatory: Inspect Before Implementation
+
+Before writing any code, thoroughly inspect the existing project.
+
+Inspect:
+
+- Existing frontend folder structure.
+- Existing authentication implementation.
+- API client and automatic token refresh interceptor.
+- Existing API service files.
+- TypeScript interfaces and types.
+- AuthContext, ToastContext, custom hooks.
+- Route guards and layouts.
+- Existing components and styling conventions.
+- Backend Events, Bookings, and Users modules.
+- Controllers, services, DTOs, Zod schemas, response structures, pagination, and error responses.
+- Existing backend business rules and authorization requirements.
+
+Use the actual backend implementation as the source of truth.
+
+Do not assume API response formats, endpoint paths, field names, or business rules. Verify them first.
+
+Prepare a short implementation plan based on the existing architecture, then implement the entire requested scope.
+
+## 2. Architecture and Code Quality
+
+Follow these rules strictly:
+
+- Reuse existing files, services, hooks, contexts, types, and components wherever possible.
+- Create reusable components instead of repeating JSX and logic.
+- Keep components small and focused.
+- Separate API communication, business logic, UI, and validation.
+- Use custom hooks where they genuinely improve reuse and readability.
+- Keep TypeScript types strict.
+- Never use `any`.
+- Avoid unsafe type assertions and unnecessary type casting.
+- Avoid circular dependencies and `forwardRef`.
+- Use clear, meaningful naming conventions.
+- Keep files organized according to the existing project structure.
+- Do not duplicate API clients, Axios configurations, or API service methods.
+- Do not introduce unnecessary dependencies.
+- Do not create unnecessary abstractions or overengineer simple functionality.
+
+### Avoid patch-based implementation
+
+Do not make scattered, temporary, or incomplete patches.
+
+Do not append duplicate functions, duplicate components, or alternative implementations to existing files.
+
+Understand the existing implementation first, then make complete and consistent changes to the relevant files.
+
+If an existing file needs restructuring, refactor that file properly while preserving working functionality.
+
+Do not leave placeholder components, TODO comments, dummy data, or unfinished interactions.
+
+Do not stop after implementing only the UI. Complete the API integration and required validation as well.
+
+## 3. Shared Utility Helpers
+
+Implement reusable helpers inside the existing `utils/` structure.
+
+Required utilities:
+
+- Date-time formatting in local AM/PM format.
+- Currency formatting using INR (₹).
+- Event category badge styling and labels.
+- Any additional small helper only if it is genuinely reused.
+### Date and Time Formatting (12-Hour AM/PM)
+
+- Backend timestamps may arrive in ISO 8601 or 24-hour format.
+- Convert displayed event times into a 12-hour format with AM/PM.
+- Examples:
+  - `14:30` → `2:30 PM`
+  - `09:15` → `9:15 AM`
+  - `00:00` → `12:00 AM`
+  - `12:00` → `12:00 PM`
+- Display dates in a readable format, for example `13 Dec 2026, 2:30 PM`.
+- Apply the same formatting consistently across:
+  - Events Dashboard
+  - Event Cards
+  - Booking Modal
+  - My Bookings
+  - Profile, wherever dates are displayed.
+- Use reusable date/time formatting utilities instead of formatting dates separately inside components.
+- Respect the backend timestamp's timezone semantics and convert to the user's local timezone for display. Do not accidentally interpret UTC timestamps as local timestamps.
+- Keep API payloads and backend date values unchanged; this is display formatting only.
+
+Use consistent formatting throughout the application.
+
+Handle invalid or missing dates safely.
+
+Do not manually repeat date and currency formatting logic in multiple components.
+
+## 4. Events Dashboard (`/`)
+
+Build a beautiful and responsive user dashboard showing upcoming events.
+
+### Design
+
+Create an attractive event discovery experience with:
+
+- Premium, modern visual design.
+- Attractive dashboard hero section.
+- Clear page heading and supporting text.
+- Search bar with a clean interface.
+- Category filter.
+- Date filters.
+- Minimum and maximum ticket price filters.
+- Responsive event card grid.
+- Pagination controls.
+- Proper loading skeletons.
+- Empty search results state.
+- API error state with retry functionality.
+
+### Event Cards
+
+Each card should display relevant event information available from the backend:
+
+- Event name.
+- Event code.
+- Category badge.
+- Venue.
+- Event date and time.
+- Ticket price.
+- Available seats.
+
+Provide a clear Book button.
+
+Booking button must be disabled when:
+
+- Event is sold out.
+- Event has already started.
+
+Show appropriate visual labels for sold-out or started events.
+
+### Search and Filters
+
+Implement:
+
+- Debounced search.
+- Category filtering.
+- Date filtering.
+- Minimum and maximum price filtering.
+- Pagination.
+
+Use the existing backend search endpoint and supported query parameters.
+
+Avoid unnecessary API calls.
+
+Reset pagination appropriately when search or filter values change.
+
+Handle loading and error states without causing layout jumps.
+
+Do not filter only the currently loaded page if the backend supports server-side filtering.
+
+### Category Dropdown
+
+- Implement category filtering using a visually attractive dropdown/select component.
+- Populate the dropdown with all event categories supported by the backend.
+- Include an "All Categories" default option.
+- Display category names in a clean, user-friendly format.
+- Update the event listing when a category is selected.
+- Integrate it with the existing search and other filters.
+- Ensure it works properly on desktop and mobile.
+- Do not hardcode categories if they are already defined in the existing TypeScript types/constants.
+
+## 5. Book Tickets Modal
+
+Create a reusable and attractive booking modal.
+
+When the user clicks Book:
+
+- Open the booking modal.
+- Display event information.
+- Show ticket price.
+- Allow ticket quantity selection.
+- Minimum quantity must be 1.
+- Maximum quantity must not exceed currently available seats.
+- Display the total amount dynamically.
+
+### Validation
+
+Use Zod for ticket quantity validation.
+
+Ensure:
+
+- Quantity is a whole number.
+- Quantity is at least 1.
+- Quantity does not exceed available seats.
+
+Use the existing project validation conventions.
+
+### Booking Integration
+
+Use the existing `bookTickets` API service.
+
+On successful booking:
+
+- Show a success toast.
+- Display a clear booking confirmation.
+- Update the relevant event availability.
+- Refresh or invalidate affected booking and event data.
+- Close the modal appropriately.
+
+Handle backend validation errors, insufficient seats, unavailable events, expired sessions, and unexpected errors.
+
+Prevent duplicate booking requests while a request is in progress.
+
+Never show a success message before the backend confirms the booking.
+
+## 6. My Bookings Page (`/my-bookings`)
+
+Build a polished My Bookings page.
+
+Display bookings belonging to the authenticated user using the existing backend API.
+
+Each booking card should show:
+
+- Event name, if available.
+- Event code, if available.
+- Venue, if available.
+- Event date and time, if available.
+- Number of tickets.
+- Total booking price.
+- Booking date.
+- Booking status.
+
+### Booking Status
+
+Display visually distinct badges for:
+
+- CONFIRMED
+- CANCELLED
+
+Handle deleted events gracefully.
+
+If the backend indicates that an event has been deleted, display a clear deleted-event indicator.
+
+Do not assume that an event still exists simply because its booking record exists.
+
+### Cancellation
+
+Show the Cancel Booking button only when cancellation is permitted.
+
+Follow the backend rules:
+
+- Only the booking owner can cancel.
+- Only confirmed bookings can be cancelled.
+- Cancellation is allowed only before the event starts.
+- A booking cannot be cancelled twice.
+- Cancellation applies to the entire booking, not individual tickets.
+
+Before cancellation, show a confirmation modal.
+
+Use the existing `cancelBooking` API service.
+
+On successful cancellation:
+
+- Show a success toast.
+- Update booking status.
+- Refresh the affected booking and event availability where appropriate.
+
+Handle API errors properly.
+
+## 7. Profile Page (`/profile`)
+
+Build a clean and attractive profile page.
+
+### Profile Information
+
+Display:
+
+- User name.
+- Email.
+- Role.
+- Account creation date, if available.
+- Email verification status, if available.
+
+Use existing AuthContext or user API data.
+
+### Update Profile
+
+Allow the user to update their name.
+
+Requirements:
+
+- Use Zod validation consistent with backend rules.
+- Show field-level errors.
+- Disable submission while saving.
+- Update AuthContext after successful API response.
+- Show success and error toast messages.
+
+Email must remain read-only unless the backend explicitly supports changing it.
+
+### Change Password
+
+Implement a dedicated change password form.
+
+Fields:
+
+- Current password.
+- New password.
+
+Do not add a Confirm Password field.
+
+Use Zod validation matching the backend password rules exactly.
+
+Handle incorrect current password, invalid new password, and other backend errors.
+
+After successful password change:
+
+- Show an appropriate confirmation.
+- Respect backend session revocation and cookie-clearing behavior.
+- Update authentication state appropriately.
+- Do not assume the user remains authenticated after the operation.
+
+Include password visibility toggles.
+
+## 8. Reusable UI Components
+
+Reuse existing components and create shared components where needed.
+
+Consider reusable components such as:
+
+- EventCard
+- EventGrid
+- EventFilters
+- SearchInput
+- CategoryBadge
+- BookingModal
+- BookingCard
+- BookingStatusBadge
+- ConfirmationModal
+- Pagination
+- EmptyState
+- ErrorState
+- LoadingSkeleton
+- FormField
+- PasswordInput
+- PageHeader
+
+These are suggestions, not mandatory filenames. Avoid creating separate components when existing components already serve the purpose.
+
+Keep repeated styling and UI behavior centralized.
+
+## 9. Visual Design Requirements
+
+The application should look like a polished, modern event-booking platform, not a basic CRUD project.
+
+Design direction:
+
+- Premium, modern, visually appealing interface.
+- Consistent typography and spacing.
+- Attractive event cards with well-designed visual hierarchy.
+- Refined colors, subtle gradients, and tasteful shadows.
+- Smooth hover and focus states.
+- Clean modal transitions.
+- Clear status badges.
+- Consistent buttons and form controls.
+- Responsive layouts for desktop, tablet, and mobile.
+- Accessible labels, keyboard interaction, and visible focus states.
+
+Use Tailwind CSS and the existing styling setup.
+
+Do not introduce a completely different design system from the existing authentication pages. Maintain a consistent visual identity across the application.
+
+Avoid excessive gradients, unnecessary animations, clutter, and oversized elements.
+
+Every button and interactive element must have a working action.
+
+## 10. Routing and Authentication
+
+Use the existing route guards and application layout.
+
+Required routes:
+
+- `/` — Protected user dashboard.
+- `/my-bookings` — Protected bookings page.
+- `/profile` — Protected profile page.
+
+Ensure:
+
+- Unauthenticated users cannot access these pages.
+- Authenticated users can access their own pages.
+- Existing AdminRoute and PublicOnlyRoute behavior remains intact.
+- Refreshing a protected page correctly restores authentication through the existing authentication flow.
+- Navigation links work correctly.
+- Do not weaken or bypass backend authentication.
+
+Integrate the pages into the existing AppLayout/navigation.
+
+## 11. Testing and Verification
+
+After implementation:
+
+- Run the production build.
+- Run lint.
+- Run existing frontend tests.
+- Add meaningful tests for important new functionality using the existing testing setup.
+- Test utility helpers.
+- Test Zod validation.
+- Test event filtering and pagination behavior.
+- Test booking modal validation.
+- Test cancellation visibility and conditions.
+- Test profile validation.
+- Check API integration and error handling.
+
+Fix all errors introduced by this implementation.
+
+Do not silently ignore existing failures. Report any pre-existing failures separately.
+
+## 12. Strict Restrictions
+
+- Do not modify backend code.
+- Do not modify authentication functionality unless a genuine integration issue makes it necessary; if one is found, report it separately before changing it.
+- Do not break existing authentication, API refresh, route guards, layouts, or contexts.
+- Do not add dummy or hardcoded event/booking data.
+- Do not use localStorage or sessionStorage for authentication tokens.
+- Do not add a Confirm Password field.
+- Do not create duplicate API service methods.
+- Do not install unnecessary packages.
+- Do not perform Git commands.
+- Do not commit or push anything.
+- Do not modify README or submission documentation in this task.
+- Do not start Admin Panel implementation yet.
+
+## 13. Final Report
+
+When finished, provide:
+
+1. Files created.
+2. Files modified.
+3. Reusable components implemented.
+4. Features completed.
+5. Backend APIs integrated.
+6. Validation implemented.
+7. Tests added and their results.
+8. Build and lint results.
+9. Any issues that require manual attention.
+
+Implement the complete scope in this task. Do not stop after the first page or provide only a plan.
+
+The final result should be a cohesive, attractive, maintainable, fully functional user-facing application.
+
+
+I want the price range with check box with some fixed amounts like 0-100, 100-500, 500-1000, 1000+ like this. and make filter part on left sidebar and also make proper search field at top of events listed and also make a common search field in that show different place holders at every 5-8 secs with proper transition and make proper headings at Categories there is no heading solve this issues only and don't change anything else.
+
+
+listen by mistake I pressed some buttons and [PasswordInput.tsx](file;file:///c%3A/Users/Khayati%20Savsani/Desktop/Kata_Event_Booking_System/event-ticket-booking-system/frontend/src/components/PasswordInput.tsx) there is some errors solve it properly and the search part is working properly but the placeholder and the search isocn are not porperly aligned at same line the placeholder is coming at down part so solve this issue if anything changed please by mistake it was done inside forntend part.
+
+ok perfect now just a little change is that on clicking confirm booking show a one more confirmation popup of booking and make cursor pointer and clickable buttons, then I saw in My Bookings page that if user has booked too many tickets then he hav to scroll down much more so make implementation of something pagination like that so it can make user proper visibility of cards. use backend based pagination if there is.
+
+
+# Task: Implement Complete Admin Events Management Panel
+
+Implement a complete, production-quality Admin Events Management Panel for the Event Ticket Booking System.
+
+The main route is:
+
+`/admin/events`
+
+The current page is a placeholder. Replace it with a fully functional, attractive, responsive event management interface with complete backend API integration, accurate frontend validation, reusable components, and clean architecture.
+
+The implementation must include:
+
+1. Admin Events Management Dashboard
+2. Create Event Form/Modal
+3. Edit Event Form/Modal
+4. Add Seats Form/Modal
+5. Delete Event Confirmation
+6. Final Integration and Verification
+
+Implement the complete scope in one cohesive implementation.
+
+---
+
+## 1. Mandatory: Inspect Existing Implementation First
+
+Before writing or modifying any code, thoroughly inspect:
+
+### Frontend
+- Existing frontend folder structure.
+- Existing Admin Panel placeholder.
+- Existing routes and route guards.
+- Existing AppLayout and navigation.
+- Existing API client and authentication handling.
+- Existing events API service.
+- Existing TypeScript event interfaces and category constants.
+- Existing form validation conventions and Zod schemas.
+- Existing reusable components.
+- Existing ToastContext and shared UI components.
+- Existing styling and Tailwind configuration.
+
+### Backend
+Inspect the actual implementation of:
+- Events controller.
+- Events service.
+- Event model.
+- Create Event DTO and Zod schema.
+- Update Event DTO and Zod schema.
+- Add Seats DTO and Zod schema.
+- Delete Event endpoint and its behavior.
+- Event search and pagination.
+- Event code generation.
+- Event date and time validation.
+- Event category enum.
+- Price and seats validation.
+- Authorization and role restrictions.
+- Booking-related event deletion behavior.
+- Backend error response structures.
+
+**The backend implementation is the source of truth.**
+
+Do not assume field names, validation limits, endpoint paths, response formats, or business rules.
+
+If frontend validation is missing or incomplete, implement it based on the exact backend validation rules.
+
+Do not change the backend to accommodate frontend assumptions.
+
+After inspection, prepare a short implementation plan and then complete the implementation.
+
+---
+
+## 2. Code Architecture and Quality
+
+Follow these rules throughout the implementation:
+
+- Reuse existing API services, types, hooks, contexts, layouts, and components wherever possible.
+- Maximize component reusability without creating unnecessary abstractions.
+- Keep components small, focused, and maintainable.
+- Separate API communication, validation, business logic, and UI.
+- Use custom hooks where they genuinely improve reuse.
+- Keep TypeScript types strict.
+- Never use `any`.
+- Avoid unsafe type assertions and unnecessary type casting.
+- Avoid circular dependencies and `forwardRef`.
+- Use clear and consistent naming conventions.
+- Avoid duplicate API calls and duplicate business logic.
+- Avoid unnecessary dependencies.
+- Keep the implementation optimized and easy to understand.
+
+### Strictly Avoid Patch Work
+
+Do not make scattered or temporary code patches.
+
+Do not append duplicate functions, components, schemas, or styles to existing files.
+
+Do not create another API client or duplicate existing event service methods.
+
+First understand the existing implementation, then make complete and consistent changes.
+
+If an existing file needs restructuring, refactor it properly while preserving its working functionality.
+
+Do not leave placeholder code, TODO comments, dummy data, or unfinished interactions.
+
+Do not stop after implementing the UI. Complete the API integration, frontend validation, and error handling.
+
+---
+
+## 3. Admin Events Management Dashboard (`/admin/events`)
+
+Replace the existing placeholder with a complete event management dashboard.
+
+### Visual Design
+
+Create a premium, modern admin interface that feels like a professional event-management platform.
+
+Include:
+
+- Attractive page header with title and description.
+- Clear Create Event primary action.
+- Event statistics if they can be accurately derived from available API data.
+- Search bar.
+- Category filter dropdown.
+- Clean event listing.
+- Pagination.
+- Loading skeletons.
+- Empty state.
+- API error state with retry.
+- Responsive layout for desktop, tablet, and mobile.
+
+Maintain the existing application's visual identity, but give the Admin Panel a polished dashboard experience.
+
+### Event Listing
+
+Display relevant information for each event:
+
+- Event name.
+- Event code.
+- Category.
+- Venue.
+- Start date and time.
+- End date and time.
+- Ticket price.
+- Available seats.
+
+Use an attractive table on desktop if suitable, and responsive event cards or a responsive layout on smaller screens.
+
+Provide clear actions for:
+
+- Edit Event.
+- Add Seats.
+- Delete Event.
+
+Ensure that actions are visually distinct and easy to access.
+
+### Search and Pagination
+
+Implement:
+
+- Debounced search.
+- Category dropdown with an All Categories option.
+- Backend-supported search filters.
+- Pagination.
+- Correct loading and error handling.
+- Reset pagination when search or filters change.
+
+Use server-side filtering and pagination wherever supported by the backend.
+
+Do not fetch all events unnecessarily and filter only on the frontend.
+
+---
+
+## 4. Create Event Modal/Form
+
+Create a reusable and attractive Create Event modal or form.
+
+Required fields:
+
+- Event Name.
+- Venue.
+- Category.
+- Start Date and Time.
+- End Date and Time.
+- Ticket Price.
+- Initial Available Seats.
+
+### Important Event Code Rule
+
+Do not ask the Admin to enter an event code.
+
+The backend automatically generates the unique `event_code`.
+
+Do not generate or modify event codes in the frontend.
+
+### Frontend Validation
+
+Use Zod and match the backend Create Event validation exactly.
+
+Inspect and reproduce all backend rules, including:
+
+- Required fields.
+- Name length and allowed characters.
+- Venue length and allowed characters.
+- Valid category values.
+- Valid date/time values.
+- Start date/time must be in the future.
+- End date/time must be later than start date/time.
+- Ticket price must be valid and non-negative.
+- Initial seats must be a whole number meeting the backend minimum.
+- Any additional backend restrictions.
+
+Do not invent validation limits.
+
+Show clear field-level validation errors.
+
+Validate date dependencies correctly, including when the user changes the start date after entering the end date.
+
+### Submission
+
+Use the existing `createEvent` API service.
+
+During submission:
+
+- Disable duplicate submissions.
+- Show loading state.
+- Prevent invalid data from reaching the API.
+- Handle backend validation errors.
+- Display success toast only after API success.
+- Close the modal and refresh the event listing after successful creation.
+
+Display the newly generated event code in a suitable success message or event details after creation, if returned by the backend.
+
+---
+
+## 5. Edit Event Modal/Form
+
+Create an Edit Event modal that reuses the Create Event form wherever practical.
+
+Allow editing only the fields supported by the backend:
+
+- Event Name.
+- Venue.
+- Category.
+- Start Date and Time.
+- End Date and Time.
+- Ticket Price.
+
+### Immutable Fields
+
+- Event code must remain unchanged.
+- Available seats must not be editable through this form.
+- Do not include event code or available seats in the update payload unless the backend explicitly requires them.
+
+### Validation
+
+Use the same Zod validation rules as the backend Update Event schema.
+
+Ensure:
+
+- Partial updates work correctly.
+- At least one editable field is supplied if required by the backend.
+- Date relationships remain valid.
+- Effective start date/time and end date/time remain valid.
+- All backend restrictions are enforced on the frontend.
+
+Prepopulate the form with the selected event's current values.
+
+Handle timezone conversion correctly when populating date/time inputs.
+
+Do not accidentally shift event times while converting between backend timestamps and browser-local input values.
+
+After successful update:
+
+- Show a success toast.
+- Close the modal.
+- Refresh the event list.
+- Display the updated values.
+
+---
+
+## 6. Add Seats Modal/Action
+
+Implement an Add Seats modal using the existing `addSeats` API service.
+
+Requirements:
+
+- Display the selected event name.
+- Show current available seats.
+- Provide an input for the number of additional seats.
+- Only allow valid positive whole numbers.
+- Apply the exact backend validation rules.
+- Do not allow zero, negative numbers, or decimals.
+- Show field-level validation errors.
+- Prevent duplicate submissions.
+
+Use the endpoint:
+
+`POST /api/events/:id/add-seats`
+
+This operation must increment available seats.
+
+Do not replace the current seat count with the entered value.
+
+After success:
+
+- Show a success toast.
+- Close the modal.
+- Refresh the event listing.
+- Display the updated available seat count.
+
+---
+
+## 7. Delete Event Confirmation
+
+Implement a reusable confirmation modal for event deletion.
+
+When the Admin clicks Delete:
+
+- Display the selected event name and event code.
+- Clearly explain that this action removes the event from active listings.
+- Require explicit confirmation.
+- Prevent accidental double submissions.
+
+Use the existing `deleteEvent` API service.
+
+Endpoint:
+
+`DELETE /api/events/:id`
+
+The backend performs a soft delete.
+
+Important:
+
+- Do not implement permanent deletion in the frontend.
+- Do not directly delete event records.
+- Respect the backend's booking-related deletion behavior.
+- Handle backend errors correctly, including any restrictions or cancellation behavior associated with existing bookings.
+
+After successful deletion:
+
+- Show a success toast.
+- Close the confirmation modal.
+- Refresh the event list.
+- Remove the deleted event from active listings.
+
+---
+
+## 8. Accurate Frontend Validation
+
+This is a critical requirement.
+
+Inspect all backend DTOs and Zod schemas before creating frontend validation.
+
+For every Create Event, Update Event, and Add Seats field:
+
+1. Identify its backend type.
+2. Identify whether it is required or optional.
+3. Identify minimum and maximum limits.
+4. Identify allowed values and formats.
+5. Identify cross-field validation.
+6. Reproduce those rules in frontend Zod schemas.
+
+Use shared validation schemas or reusable schema helpers where appropriate.
+
+Do not duplicate validation rules unnecessarily.
+
+Do not rely only on HTML input attributes.
+
+Frontend validation should provide early and user-friendly feedback, while backend validation remains authoritative.
+
+If a validation rule exists in the backend but not in the frontend, implement it.
+
+If the backend schema contains a rule that cannot be accurately represented in the frontend, document that limitation in the final report.
+
+---
+
+## 9. Reusable Components
+
+Reuse existing components first.
+
+Create shared components where they provide genuine reuse.
+
+Consider:
+
+- AdminPageHeader.
+- EventManagementTable.
+- EventManagementCard.
+- EventSearchBar.
+- EventCategoryDropdown.
+- CreateEditEventModal.
+- EventForm.
+- DateTimeField.
+- AddSeatsModal.
+- DeleteEventConfirmationModal.
+- StatusBadge.
+- Pagination.
+- FormField.
+- EmptyState.
+- ErrorState.
+- LoadingSkeleton.
+
+These are suggestions, not mandatory filenames.
+
+The Create and Edit Event forms should share the same reusable form implementation where possible.
+
+Avoid copying the same JSX, validation, API logic, modal behavior, or styling across components.
+
+Keep the code optimized, readable, and maintainable.
+
+---
+
+## 10. Responsive and Attractive UI
+
+The Admin Panel should look polished and visually impressive.
+
+Design requirements:
+
+- Professional event-management dashboard.
+- Attractive typography and visual hierarchy.
+- Consistent spacing and alignment.
+- Refined colors and subtle gradients.
+- Clean cards and tables.
+- Well-designed forms and modals.
+- Clear primary and secondary actions.
+- Attractive category badges.
+- Smooth but subtle hover and focus states.
+- Responsive desktop, tablet, and mobile layouts.
+- Accessible labels and keyboard interactions.
+- Clear success, warning, and error feedback.
+
+Use the existing Tailwind setup and shared design conventions.
+
+Keep the Admin Panel consistent with the existing authentication and user dashboard design.
+
+Avoid excessive animations, unnecessary visual clutter, and generic unstyled forms.
+
+Every visible button and interactive element must work.
+
+---
+
+## 11. Authentication and Authorization
+
+Use the existing AdminRoute and authentication system.
+
+Ensure:
+
+- Only authenticated Admin users can access `/admin/events`.
+- Normal USER accounts cannot access the Admin Panel.
+- Direct URL access is protected.
+- Existing authentication refresh behavior remains intact.
+- Do not weaken existing route guards.
+- Do not rely on frontend protection as a replacement for backend authorization.
+
+Integrate the Admin Panel into the existing application navigation.
+
+Show the Admin navigation link only to Admin users.
+
+---
+
+## 12. Testing and Verification
+
+After completing the implementation:
+
+- Run the frontend production build.
+- Run lint.
+- Run existing frontend tests.
+- Add meaningful tests for new validation and important UI behavior using the existing test setup.
+- Test Create Event validation.
+- Test Update Event validation.
+- Test Add Seats validation.
+- Test date/time conversion.
+- Test category dropdown and search.
+- Test pagination.
+- Test modal submission and duplicate submission prevention.
+- Test Admin-only route protection.
+- Test API success and error handling.
+
+Fix all errors introduced by this implementation.
+
+Do not silently ignore pre-existing failures. Report them separately.
+
+Do not claim an end-to-end test passed unless the required backend and frontend flows were actually executed.
+
+---
+
+## 13. Final Polish and README
+
+After the Admin Panel implementation:
+
+- Smoke-test the existing User Dashboard.
+- Smoke-test booking and cancellation flows.
+- Smoke-test Profile and password change flows.
+- Smoke-test Admin Create, Edit, Add Seats, and Delete operations.
+- Verify that existing authentication still works.
+- Verify that normal users cannot access Admin routes.
+- Check navigation between User and Admin sections.
+- Update the root README only where necessary to document frontend setup and run instructions.
+- Preserve existing backend documentation and AI usage documentation.
+- Do not rewrite unrelated README sections.
+
+---
+
+## 14. Strict Restrictions
+
+- Do not modify backend code.
+- Do not change existing backend validation or business rules.
+- Do not break existing user-facing pages or authentication.
+- Do not create duplicate API clients or API methods.
+- Do not introduce dummy or hardcoded event data.
+- Do not generate event codes on the frontend.
+- Do not allow event code editing.
+- Do not allow seat count editing through the Edit Event form.
+- Do not implement permanent deletion.
+- Do not use `any`.
+- Do not introduce unnecessary dependencies.
+- Do not add Confirm Password fields.
+- Do not perform Git commands.
+- Do not commit or push anything.
+- Do not leave placeholder implementations or TODO comments.
+
+---
+
+## 15. Final Implementation Report
+
+When finished, provide:
+
+1. Files created.
+2. Files modified.
+3. Reusable components implemented.
+4. Admin features completed.
+5. Backend APIs integrated.
+6. Frontend Zod validations implemented.
+7. Backend rules matched and any limitations.
+8. Tests added and their results.
+9. Build and lint results.
+10. User and Admin flows smoke-tested.
+11. README changes.
+12. Any remaining issues requiring manual attention.
+
+Complete the entire Admin Panel scope in this task.
+
+Do not stop after implementing the dashboard or only creating the modals.
+
+The final result must be a cohesive, fully functional, visually impressive, responsive, and maintainable Admin Events Management Panel.
+
+there are so many things that are already implemented at frontend side also so make it wisely if nto only then if it is common for both the Admin and User then no need and make sure that take complete reference from backend related apsi regarding this task.
+
+on adding new seats the confirmation is not coming on clciking Add seats after entering number the seats are added don't do this make a confirmation even on clicking Add seats button and same on Editing events on clicking save chnages ask confirmation then change it. and at last give me so many crate event examples I want to create few events to check pagination part. just do thse changes.
+
+ok great now make a proper README.md file include everything in it whatever we made don't include the .env files data and other important data whatever is asked inside pdf add it from both frontend and backend side with structured format without leaving anything  what api is doing what whihc error they give when and also where we applied the rate limiting where we applied which logic. Make it structured and if needed anything ask me I will provide it to you.
+
+make a prompts folder and make two files one for ChatGPT and on for Antigravity and make them .txt files. As I am going ot copy paste in it. just make it only don't chnage anything else.
