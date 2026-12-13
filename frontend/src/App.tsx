@@ -2,7 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AdminRoute, ProtectedRoute, PublicOnlyRoute } from './components';
 import { AuthProvider, ToastProvider } from './context';
 import { AppLayout, AuthLayout } from './layouts';
-import { AdminEventsPlaceholder } from './pages/admin';
+import { AdminEventsPage } from './pages/admin';
 import {
   ForgotPasswordPage,
   LoginPage,
@@ -41,7 +41,7 @@ export function App() {
             {/* Admin-Only Routes */}
             <Route element={<AdminRoute />}>
               <Route element={<AppLayout />}>
-                <Route path="/admin/events" element={<AdminEventsPlaceholder />} />
+                <Route path="/admin/events" element={<AdminEventsPage />} />
               </Route>
             </Route>
 

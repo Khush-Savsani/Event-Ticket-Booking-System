@@ -114,3 +114,26 @@ export function canCancelBooking(booking: BookingItem, nowMs: number = Date.now(
 
   return !hasEventStarted(booking.event.start_date_time, nowMs);
 }
+
+function padTwo(value: number): string {
+  return String(value).padStart(2, '0');
+}
+
+export function toDateTimeLocalInputValue(value: string | Date | null | undefined): string {
+  const date = toValidDate(value);
+  if (!date) {
+    return '';
+  }
+
+  return `${date.getFullYear()}-${padTwo(date.getMonth() + 1)}-${padTwo(date.getDate())}T${padTwo(date.getHours())}:${padTwo(date.getMinutes())}`;
+}
+
+export function fromDateTimeLocalInputValue(localValue: string): string {
+  const trimmed = localValue.trim();
+  if (!trimmed) {
+    return '';
+  }
+
+  const parsed = new Date(trimmed);
+  return Number.isNaN(parsed.getTime()) ? '' : parsed.toISOString();
+}
