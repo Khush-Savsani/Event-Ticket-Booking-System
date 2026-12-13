@@ -1,16 +1,25 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+import {
+  MAX_PG_INT,
+  addSeatsFormSchema,
+  buildUpdateEventPayload,
+  createAdminEventFormSchema,
+  updateAdminEventFormSchema,
+} from '../src/features/admin/admin.schemas.ts';
 import { strongPasswordSchema, trimmedNameSchema } from '../src/features/auth/auth.schemas.ts';
 import { createBookingFormSchema } from '../src/features/bookings/bookings.schemas.ts';
 import { eventFilterFormSchema } from '../src/features/events/events.schemas.ts';
-import { BookingStatus, EventCategory, type BookingItem } from '../src/types/index.ts';
+import { BookingStatus, EventCategory, type BookingItem, type EventItem } from '../src/types/index.ts';
 import {
   EVENT_CATEGORIES,
   canCancelBooking,
   formatDateTime,
   formatInr,
   formatTimeOnly,
+  fromDateTimeLocalInputValue,
   hasEventStarted,
+  toDateTimeLocalInputValue,
 } from '../src/utils/index.ts';
 
 describe('Utility helpers', () => {
@@ -125,5 +134,122 @@ describe('Zod validation schemas', () => {
     assert.equal(trimmedNameSchema.safeParse('John   Doe').success, false);
     assert.equal(strongPasswordSchema.safeParse('StrongPass1!').success, true);
     assert.equal(strongPasswordSchema.safeParse('weak').success, false);
+  });
+});
+
+describe('Admin event validation and date/time conversion', () => {
+  it('converts ISO timestamps to datetime-local and back without shifting time', () => {
+    const originalIso = '2027-05-15T14:30:00.000Z';
+    const localInput = toDateTimeLocalInputValue(originalIso);
+    assert.match(localInput, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/);
+    const roundTrippedIso = fromDateTimeLocalInputValue(localInput);
+    assert.equal(new Date(roundTrippedIso).getTime(), new Date(originalIso).getTime());
+    assert.equal(toDateTimeLocalInputValue(null), '');
+  });
+
+  it('validates Create Event rules matching backend constraints', () => {
+    const futureStart = toDateTimeLocalInputValue(new Date(Date.now() + 24 * 60 * 60 * 1000));
+    const futureEnd = toDateTimeLocalInputValue(new Date(Date.now() + 26 * 60 * 60 * 1000));
+    const pastStart = toDateTimeLocalInputValue(new Date(Date.now() - 60 * 60 * 1000));
+
+    assert.equal(
+      createAdminEventFormSchema.safeParse({
+        name: 'Tech Summit',
+        venue: 'Mumbai Expo',
+        category: EventCategory.CONFERENCE,
+        start_date_time: futureStart,
+        end_date_time: futureEnd,
+        ticket_price: '499',
+        seats_available: '150',
+      }).success,
+      true,
+    );
+
+    // Past start date rejected
+    assert.equal(
+      createAdminEventFormSchema.safeParse({
+        name: 'Tech Summit',
+        venue: 'Mumbai Expo',
+        category: EventCategory.CONFERENCE,
+        start_date_time: pastStart,
+        end_date_time: futureEnd,
+        ticket_price: '499',
+        seats_available: '150',
+      }).success,
+      false,
+    );
+
+    // End before start rejected
+    assert.equal(
+      createAdminEventFormSchema.safeParse({
+        name: 'Tech Summit',
+        venue: 'Mumbai Expo',
+        category: EventCategory.CONFERENCE,
+        start_date_time: futureEnd,
+        end_date_time: futureStart,
+        ticket_price: '499',
+        seats_available: '150',
+      }).success,
+      false,
+    );
+
+    // Zero seats or negative price rejected
+    assert.equal(
+      createAdminEventFormSchema.safeParse({
+        name: 'Tech Summit',
+        venue: 'Mumbai Expo',
+        category: EventCategory.CONFERENCE,
+        start_date_time: futureStart,
+        end_date_time: futureEnd,
+        ticket_price: '-1',
+        seats_available: '0',
+      }).success,
+      false,
+    );
+  });
+
+  it('validates Update Event and builds minimal partial payload without immutable fields', () => {
+    const futureStartIso = new Date(Date.now() + 48 * 60 * 60 * 1000).toISOString();
+    const futureEndIso = new Date(Date.now() + 50 * 60 * 60 * 1000).toISOString();
+
+    const originalEvent: EventItem = {
+      id: '11111111-1111-4111-8111-111111111111',
+      event_code: 'EVT-20270101-001',
+      name: 'Original Name',
+      venue: 'Original Venue',
+      category: EventCategory.CONCERT,
+      start_date_time: futureStartIso,
+      end_date_time: futureEndIso,
+      ticket_price: 250,
+      seats_available: 100,
+      created_at: futureStartIso,
+      updated_at: futureStartIso,
+    };
+
+    const parsed = updateAdminEventFormSchema.safeParse({
+      name: 'Updated Name',
+      venue: 'Original Venue',
+      category: EventCategory.CONCERT,
+      start_date_time: toDateTimeLocalInputValue(futureStartIso),
+      end_date_time: toDateTimeLocalInputValue(futureEndIso),
+      ticket_price: '300',
+    });
+
+    assert.equal(parsed.success, true);
+    if (parsed.success) {
+      const payload = buildUpdateEventPayload(originalEvent, parsed.data);
+      assert.deepEqual(payload, { name: 'Updated Name', ticket_price: 300 });
+      assert.equal('event_code' in payload, false);
+      assert.equal('seats_available' in payload, false);
+    }
+  });
+
+  it('validates Add Seats quantity and PostgreSQL integer overflow', () => {
+    const schema = addSeatsFormSchema(100);
+    assert.equal(schema.safeParse({ seats: '25' }).success, true);
+    assert.equal(schema.safeParse({ seats: '0' }).success, false);
+    assert.equal(schema.safeParse({ seats: '-5' }).success, false);
+    assert.equal(schema.safeParse({ seats: '1.5' }).success, false);
+    assert.equal(schema.safeParse({ seats: String(MAX_PG_INT) }).success, false);
   });
 });

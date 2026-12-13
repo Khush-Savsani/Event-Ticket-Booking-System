@@ -6,18 +6,32 @@ import {
   TicketCheck,
   User as UserIcon,
 } from 'lucide-react';
+import { useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { ConfirmationModal } from '../components';
 import { useAuth, useToast } from '../hooks';
 
 export function AppLayout() {
   const { user, isAdmin, logout } = useAuth();
   const { showToast } = useToast();
   const navigate = useNavigate();
+  const [isLogoutOpen, setIsLogoutOpen] = useState(false);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
 
-  async function handleLogout() {
-    await logout();
-    showToast('Logged out successfully.', 'success');
-    navigate('/login', { replace: true });
+  async function handleConfirmLogout() {
+    if (isLoggingOut) {
+      return;
+    }
+
+    setIsLoggingOut(true);
+    try {
+      await logout();
+      setIsLogoutOpen(false);
+      showToast('Logged out successfully.', 'success');
+      navigate('/login', { replace: true });
+    } finally {
+      setIsLoggingOut(false);
+    }
   }
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
@@ -70,8 +84,8 @@ export function AppLayout() {
 
             <button
               type="button"
-              onClick={() => void handleLogout()}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-rose-600"
+              onClick={() => setIsLogoutOpen(true)}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-rose-600"
             >
               <LogOut className="h-4 w-4" />
               <span className="hidden sm:inline">Logout</span>
@@ -100,6 +114,22 @@ export function AppLayout() {
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <Outlet />
       </main>
+
+      <ConfirmationModal
+        isOpen={isLogoutOpen}
+        title="Log Out?"
+        message="Are you sure you want to log out of your account?"
+        confirmLabel="Yes, Log Out"
+        cancelLabel="Stay Logged In"
+        isLoading={isLoggingOut}
+        variant="danger"
+        onConfirm={() => void handleConfirmLogout()}
+        onCancel={() => {
+          if (!isLoggingOut) {
+            setIsLogoutOpen(false);
+          }
+        }}
+      />
     </div>
   );
 }
